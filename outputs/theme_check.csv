@@ -1,0 +1,3 @@
+sample,reviews_checked,tags_assigned,tags_correct,precision_pct,notes
+"Random 40 negative reviews (seed 7), first dictionary",40,64,56,87.5,"Errors were mostly the health theme catching 'wrong' and 'steps' out of context; patterns tightened afterwards"
+"Random 40 negative reviews (seed 99), revised dictionary",40,70,60,85.7,"Errors: 'notification' used about app update prompts, 'sync' and 'connect' in passing; misses include 'data is gone' and 'additional payment', both added afterwards"
