@@ -1,5 +1,7 @@
 # From app reviews to a roadmap: NoiseFit
 
+[![From app reviews to a roadmap: NoiseFit](docs/cover.png)](https://piku020505.github.io/noisefit-review-roadmap/)
+
 A product case built on 7,581 public Google Play reviews of NoiseFit, the companion app for Noise smartwatches (2021-2025), benchmarked against Samsung Health, Google Fit and Fitbit. It asks what's dragging the reviews down and what the next roadmap should fix first.
 
 **Short answer:** Reliability is no longer the main problem. Pairing complaints fell from 47% to 27% of 1-2 star reviews, and sync complaints from 29% to 10%. The new problem is the Gold paywall. Since July 2024, 57% of 1-2 star reviews mention watch faces or the paywall, up from 17%. 78% of those paywall reviews are about watch faces or setting your own photo. The top roadmap bet is to make basic watch-face customisation free again and keep Gold for premium extras. The memo includes the PRD and a test design.
@@ -50,3 +52,9 @@ python src/build_page.py
 - Reviews show what people complain about, not how many users are affected or what a fix is worth in revenue. The PRD sets up a test to measure that.
 - The Gold launch date is inferred from when complaints first appear, not taken from release notes.
 - No raw reviews or reviewer names are committed, only aggregates.
+
+## Other cases in this series
+
+- [Where to open one delivery kitchen in Bangalore](https://github.com/piku020505/bangalore-kitchen-gap) (Founder's office)
+- [What late deliveries cost a marketplace](https://github.com/piku020505/olist-late-deliveries) (Strategy & ops)
+- [Turning early grocery orders into a weekly habit](https://github.com/piku020505/instacart-habits) (Growth & CRM)
