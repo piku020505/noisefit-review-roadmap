@@ -6,7 +6,7 @@ A product case built on 7,581 public Google Play reviews of NoiseFit, the compan
 
 **Short answer:** Reliability is no longer the main problem. Pairing complaints fell from 47% to 27% of 1-2 star reviews, and sync complaints from 29% to 10%. The new problem is the Gold paywall. Since July 2024, 57% of 1-2 star reviews mention watch faces or the paywall, up from 17%. 78% of those paywall reviews are about watch faces or setting your own photo. The top roadmap bet is to make basic watch-face customisation free again and keep Gold for premium extras. The memo includes the PRD and a test design.
 
-[![Play](https://img.shields.io/badge/▶_PLAY-Swipe_the_Complaints-ff4f7b?style=for-the-badge)](https://piku020505.github.io/noisefit-review-roadmap/) [![Memo](https://img.shields.io/badge/📄_Read_the_memo_and_PRD-1d1530?style=for-the-badge)](memo.md) [![All cases](https://img.shields.io/badge/All_case_files-ffb300?style=for-the-badge)](https://case-files-pravin.vercel.app/)
+[![Play](https://img.shields.io/badge/%E2%96%B6%20PLAY-Swipe_the_Complaints-ff4f7b?style=for-the-badge)](https://piku020505.github.io/noisefit-review-roadmap/) [![Memo](https://img.shields.io/badge/Read_the_memo_and_PRD-1d1530?style=for-the-badge)](memo.md) [![All cases](https://img.shields.io/badge/All_case_files-ffb300?style=for-the-badge)](https://case-files-pravin.vercel.app/)
 
 **▶ [Play Swipe the Complaints](https://piku020505.github.io/noisefit-review-roadmap/)**: a phone where you swipe 12 real Play Store reviews into complaint piles, then build a 3-item roadmap. Every number in it comes from the analysis in this repo. The full chart explorer is [here](https://piku020505.github.io/noisefit-review-roadmap/evidence.html).
 
