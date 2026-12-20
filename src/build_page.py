@@ -1,4 +1,4 @@
-"""Builds the Pages site from outputs/: docs/index.html (the 3D review game and story)
+"""Builds the Pages site from outputs/: docs/index.html (the review-swiping game and story)
 and docs/evidence.html (the full chart explorer). Run after analysis.py."""
 import json
 from pathlib import Path
@@ -19,6 +19,7 @@ def main():
         "bench": pd.read_csv(OUT / "benchmark_negative_theme_share.csv", index_col=0).round(1).to_dict("index"),
         "paywall": pd.read_csv(OUT / "paywall_what_people_mention.csv").round(1).to_dict("records"),
         "check": pd.read_csv(OUT / "theme_check.csv").to_dict("records"),
+        "cards": json.loads((OUT / "swipe_cards.json").read_text()),
     }
     blob = json.dumps(data, separators=(",", ":"))
     (ROOT / "docs").mkdir(exist_ok=True)

@@ -3,325 +3,307 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Complaint Tower: turning 7,581 NoiseFit reviews into a roadmap</title>
-<meta name="description" content="A 3D game on 7,581 real NoiseFit Play Store reviews. Watch five years of complaints fill eleven towers, then build the roadmap and see how your call compares with the data.">
-<meta property="og:title" content="Complaint Tower: five years of NoiseFit reviews. What would you fix first?">
-<meta property="og:description" content="Play the APM case on real Play Store reviews.">
+<title>Swipe the Complaints · NoiseFit reviews to a roadmap</title>
+<meta name="description" content="Sort real NoiseFit Play Store reviews into complaint piles, build a 3-item roadmap, and see how it compares with 7,581 reviews of data.">
+<meta property="og:title" content="Swipe the Complaints · NoiseFit reviews to a roadmap">
+<meta property="og:description" content="Paywall complaints went from 17% to 57% of 1-2 star reviews. Sort real reviews, then build the roadmap.">
 <meta property="og:image" content="https://piku020505.github.io/noisefit-review-roadmap/cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Mono:wght@400;500&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #efe8ff; --ink: #2a0d12; --v: #6a4ce2; --lil: #b9a8ff; --lime: #d8e34a; --red: #ec4647; --cream: #fffdf8; --dim: #6e5a7a; color-scheme: light; }
+  :root { --bg: #efe8ff; --ink: #1d1530; --dim: #5d5378; --lime: #d8ff3d; --lilac: #b9a8ff; --hot: #ff4f7b; --sky: #4fb5ff; --mint: #2fd4a3; --sun: #ffb21e; --card: #fff; color-scheme: light; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Bricolage Grotesque", system-ui, sans-serif; }
   a { color: inherit; } button { font: inherit; color: inherit; }
-  #stage { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; background: radial-gradient(ellipse at 50% 30%, #fbf8ff, #e3d9ff 70%); }
-  #gl { position: absolute; inset: 0; z-index: 0; } #gl canvas { display: block; }
-  .lbl { font: 800 11.5px "Bricolage Grotesque", sans-serif; background: var(--cream); color: var(--ink); padding: 3px 8px; border-radius: 999px; white-space: nowrap; pointer-events: none;
-    border: 2px solid var(--ink); transform: translateY(-10px); } .lbl b { color: var(--v); } .lbl.hot { background: var(--lime); } .lbl.pick { background: var(--ink); color: var(--cream); } .lbl.pick b { color: var(--lime); }
-  .hud { position: absolute; z-index: 5; pointer-events: none; } .hud > * { pointer-events: auto; }
-  .top { top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 20px; gap: 12px; }
-  .brand { font: 800 22px/1 "Bricolage Grotesque", sans-serif; text-decoration: none; letter-spacing: -.03em; } .brand small { display: block; font: 600 10.5px "Bricolage Grotesque"; letter-spacing: .14em; color: var(--dim); margin-top: 4px; }
-  .cases { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-  .cases a { font: 600 12.5px "Bricolage Grotesque"; text-decoration: none; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.7); border: 2px solid transparent; }
-  .cases a[aria-current] { background: var(--ink); color: var(--cream); } .cases a:hover { border-color: var(--ink); }
-  .card { background: rgba(255,253,248,.88); border: 2.5px solid var(--ink); border-radius: 26px; padding: 16px 18px; box-shadow: 6px 6px 0 var(--ink); backdrop-filter: blur(6px); }
-  .left { left: 20px; top: 80px; width: min(360px, calc(100% - 40px)); }
-  .step { font: 800 11px "Bricolage Grotesque"; letter-spacing: .16em; color: var(--v); }
-  .left h2 { font: 800 30px/1 "Bricolage Grotesque"; letter-spacing: -.03em; margin: 6px 0 8px; }
-  .left p { margin: 0 0 10px; font-size: 14px; color: #4a3040; }
-  .when { font: 800 54px/.9 "Bricolage Grotesque"; letter-spacing: -.05em; color: var(--v); }
-  .meta { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; } .meta span { background: var(--bg); border-radius: 999px; padding: 4px 10px; font-size: 12.5px; font-weight: 600; }
-  .ctl { display: flex; gap: 10px; align-items: center; } .ctl button { width: 46px; height: 46px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--lime); font-weight: 800; cursor: pointer; flex: none; }
-  .ctl input { flex: 1; accent-color: var(--v); }
-  .picks { display: grid; gap: 6px; margin: 10px 0; } .picks div { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 14px; border: 2px dashed #b7a9cf; font-weight: 600; font-size: 14px; min-height: 40px; }
-  .picks div.f { border-style: solid; border-color: var(--ink); background: var(--lime); } .picks i { font-style: normal; font-weight: 800; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--cream); display: grid; place-items: center; font-size: 12px; flex: none; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; } .chips button { font: 600 12.5px "Bricolage Grotesque"; padding: 6px 10px; border-radius: 999px; border: 2px solid var(--ink); background: var(--cream); cursor: pointer; }
-  .chips button:disabled { opacity: .35; cursor: default; } .chips button:hover:not(:disabled) { background: var(--lil); }
-  .btn { margin-top: 10px; width: 100%; font: 800 17px "Bricolage Grotesque"; padding: 12px; border-radius: 999px; border: 2.5px solid var(--ink); background: var(--ink); color: var(--cream); cursor: pointer; }
-  .btn:disabled { opacity: .4; cursor: default; } .btn.alt { background: var(--cream); color: var(--ink); margin-top: 6px; }
-  .score { font: 800 46px/1 "Bricolage Grotesque"; color: var(--v); } .rank { display: grid; gap: 4px; margin-top: 8px; font-size: 13.5px; }
-  .rank > div { display: grid; grid-template-columns: 18px 1fr 40px; gap: 8px; align-items: center; } .rank > div > div > div:first-child { font-size: 13px; } .rank .t { height: 10px; background: var(--bg); border-radius: 5px; overflow: hidden; } .rank .t i { display: block; height: 100%; background: var(--red); border-radius: 5px; }
-  .rank b { text-align: right; } .rank .me { font-weight: 800; color: var(--v); }
-  .right { right: 20px; top: 80px; width: 230px; text-align: center; }
-  .right .face { font: 800 13px "Bricolage Grotesque"; letter-spacing: .1em; color: var(--dim); }
-  .right .pw { font: 800 60px/1 "Bricolage Grotesque"; letter-spacing: -.05em; } .right p { margin: 4px 0 0; font-size: 13px; }
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: 16px 26px; font: 500 12px "DM Mono", monospace; letter-spacing: .06em; }
+  .bar a { text-decoration: none; padding: 6px 12px; border: 1.5px solid var(--ink); border-radius: 999px; }
+  .bar a:hover { background: var(--ink); color: var(--bg); }
 
-  .intro { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; text-align: center; padding: 24px; background: rgba(239,232,255,.82); backdrop-filter: blur(3px); transition: opacity .6s, visibility .6s; }
-  .intro.off { opacity: 0; visibility: hidden; }
-  .intro .k { display: inline-block; font: 600 13px "Bricolage Grotesque"; background: var(--lime); padding: 6px 14px; border-radius: 999px; }
-  .intro h1 { font: 800 clamp(48px, 9vw, 130px)/.88 "Bricolage Grotesque"; letter-spacing: -.055em; margin: 14px 0; } .intro h1 span { color: var(--v); display: block; }
-  .intro p { max-width: 560px; margin: 0 auto 24px; font-size: 17px; color: #4a3040; }
-  .go { font: 800 20px "Bricolage Grotesque"; padding: 16px 36px; border-radius: 999px; border: 3px solid var(--ink); background: var(--lime); cursor: pointer; box-shadow: 6px 6px 0 var(--ink); transition: transform .1s, box-shadow .1s; }
-  .go:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--ink); }
-  .intro .skip { display: block; margin-top: 16px; font-size: 14px; color: var(--dim); }
-  .nogl { position: absolute; inset: 0; display: none; place-items: center; padding: 30px; text-align: center; color: var(--dim); }
+  .play { display: grid; grid-template-columns: minmax(0, 1fr) 400px minmax(0, 1fr); gap: 40px; align-items: center; max-width: 1280px; margin: 0 auto; padding: 10px 26px 60px; min-height: calc(100svh - 60px); }
+  .lede .kick { display: inline-block; font: 500 12px "DM Mono", monospace; background: var(--lime); padding: 5px 10px; border-radius: 6px; transform: rotate(-2deg); }
+  .lede h1 { font-weight: 800; font-size: clamp(40px, 5vw, 70px); line-height: .92; letter-spacing: -.03em; margin: 16px 0 14px; }
+  .lede h1 em { font-style: normal; background: var(--hot); color: #fff; padding: 0 .12em; border-radius: 10px; display: inline-block; transform: rotate(-1.5deg); }
+  .lede p { color: var(--dim); font-size: 17px; max-width: 420px; margin: 0 0 18px; }
+  .keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 380px; font: 500 12.5px "DM Mono", monospace; }
+  .keys span { display: flex; gap: 8px; align-items: center; background: #fff; border-radius: 10px; padding: 8px 10px; border: 1.5px solid var(--ink); }
+  .keys b { font-weight: 500; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; color: #fff; }
+  .note { font: 700 22px Caveat, cursive; color: var(--hot); margin-top: 18px; transform: rotate(-2deg); }
 
-  .story { padding: 0 20px; background: var(--bg); }
-  .beat { min-height: 90vh; max-width: 1100px; margin: 0 auto; display: grid; align-content: center; padding: 80px 0; }
-  .beat .k { display: inline-block; justify-self: start; font: 600 13px "Bricolage Grotesque"; background: var(--lime); padding: 5px 12px; border-radius: 999px; margin-bottom: 16px; }
-  .beat h2 { font: 800 clamp(38px, 6.5vw, 92px)/.92 "Bricolage Grotesque"; letter-spacing: -.05em; margin: 0 0 22px; } .beat h2 em { font-style: normal; color: var(--v); }
-  .beat p { font-size: 19px; color: #4a3040; max-width: 680px; margin: 0; }
-  .rv { opacity: 0; transform: translateY(40px); transition: opacity .8s, transform .8s cubic-bezier(.2,.8,.2,1); } .rv.in { opacity: 1; transform: none; }
-  .vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; max-width: 900px; }
-  .vs div { border-radius: 28px; padding: 26px; } .vs b { display: block; font: 800 clamp(56px, 9vw, 120px)/.9 "Bricolage Grotesque"; letter-spacing: -.05em; } .vs span { font-size: 15px; }
-  .hb { display: grid; gap: 10px; margin-top: 28px; max-width: 860px; }
-  .hb div { display: grid; grid-template-columns: 170px 1fr 56px; gap: 12px; align-items: center; font-weight: 600; }
-  .hb .t { height: 30px; background: rgba(255,255,255,.7); border-radius: 15px; overflow: hidden; } .hb .t i { display: block; height: 100%; width: 0; border-radius: 15px; background: var(--lil); transition: width 1.3s cubic-bezier(.2,.8,.2,1); }
-  .hb .me i { background: var(--red); } .hb b { text-align: right; }
-  .end { text-align: center; } .end p { margin: 0 auto; }
-  .ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
-  .ctas a { text-decoration: none; font: 800 15px "Bricolage Grotesque"; padding: 13px 22px; border-radius: 999px; border: 2.5px solid var(--ink); background: var(--cream); } .ctas a.p { background: var(--ink); color: var(--cream); }
-  .fine { font-size: 13px; color: var(--dim); max-width: 760px; margin: 26px auto 0; }
-  footer { text-align: center; padding: 30px 20px 50px; font-size: 12.5px; color: var(--dim); background: var(--bg); }
-  @media (max-width: 860px) {
-    .cases, .right { display: none; } .left { top: auto; bottom: 10px; left: 10px; right: 10px; width: auto; padding: 12px 14px; max-height: 58vh; overflow: auto; box-shadow: 4px 4px 0 var(--ink); }
-    .left h2 { font-size: 21px; } .left p { display: none; } .left p#sct { display: block; font-size: 12.5px; } .when { font-size: 38px; } .vs { grid-template-columns: 1fr; } .hb div { grid-template-columns: 110px 1fr 46px; font-size: 13.5px; }
+  /* phone */
+  .phone { position: relative; width: 400px; height: 790px; max-height: calc(100svh - 90px); min-height: 640px; border-radius: 54px; background: var(--ink); padding: 14px; box-shadow: 0 40px 80px -30px rgba(29,21,48,.55), 0 0 0 2px #3a2d5c inset; }
+  .phone::before { content: ""; position: absolute; top: 24px; left: 50%; width: 110px; height: 30px; margin-left: -55px; background: var(--ink); border-radius: 20px; z-index: 5; }
+  .screen { position: relative; height: 100%; border-radius: 42px; overflow: hidden; background: #faf8ff; display: flex; flex-direction: column; }
+  .status { display: flex; justify-content: space-between; padding: 18px 30px 0; font: 500 13px "DM Mono", monospace; }
+  .apphd { padding: 22px 20px 10px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #e8e2fb; }
+  .apphd .ic { width: 42px; height: 42px; border-radius: 12px; background: var(--ink); color: var(--lime); display: grid; place-items: center; font-weight: 800; font-size: 20px; }
+  .apphd b { display: block; font-size: 17px; line-height: 1.1; } .apphd small { color: var(--dim); font: 500 11px "DM Mono", monospace; }
+  .apphd .ct { margin-left: auto; font: 500 12px "DM Mono", monospace; background: var(--lime); padding: 4px 9px; border-radius: 999px; }
+  .view { position: relative; flex: 1; display: none; flex-direction: column; } .view.on { display: flex; }
+
+  /* round 1: deck */
+  .deck { position: relative; flex: 1; margin: 14px 18px 0; }
+  .rc { position: absolute; inset: 0 0 8px; background: var(--card); border-radius: 26px; padding: 20px 20px 18px; border: 2px solid var(--ink); box-shadow: 0 6px 0 var(--ink);
+    display: flex; flex-direction: column; touch-action: none; user-select: none; cursor: grab; will-change: transform; }
+  .rc.back { transform: translateY(10px) scale(.95); opacity: .7; pointer-events: none; }
+  .rc .who { display: flex; align-items: center; gap: 10px; font: 500 12px "DM Mono", monospace; color: var(--dim); }
+  .rc .av { width: 34px; height: 34px; border-radius: 50%; background: var(--lilac); display: grid; place-items: center; color: var(--ink); font-weight: 800; }
+  .rc .stars { color: var(--sun); font-size: 18px; letter-spacing: 2px; margin: 12px 0 4px; } .rc .stars i { font-style: normal; color: #ddd6ef; }
+  .rc q { display: block; font-size: 19px; line-height: 1.35; font-weight: 600; quotes: none; flex: 1; overflow: auto; }
+  .rc .src { font: 500 10.5px "DM Mono", monospace; color: var(--dim); margin-top: 10px; }
+  .rc .stamp { position: absolute; top: 74px; right: 16px; background: #fff; font: 800 20px "Bricolage Grotesque"; padding: 4px 12px; border: 3px solid; border-radius: 10px; transform: rotate(10deg); opacity: 0; }
+  .hints { position: absolute; inset: 0; pointer-events: none; }
+  .hints span { position: absolute; font: 500 11px "DM Mono", monospace; color: var(--dim); }
+  .piles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 12px 14px 22px; }
+  .piles button { border: 2px solid var(--ink); border-radius: 16px; padding: 8px 4px 7px; cursor: pointer; font-weight: 800; font-size: 12.5px; line-height: 1.1; background: #fff; transition: transform .12s; }
+  .piles button:hover { transform: translateY(-2px); } .piles button:active { transform: translateY(1px); }
+  .piles button small { display: block; font: 500 10px "DM Mono", monospace; margin-top: 3px; opacity: .75; }
+  .toast { position: absolute; left: 18px; right: 18px; bottom: 96px; z-index: 6; padding: 12px 14px; border-radius: 16px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; line-height: 1.3;
+    transform: translateY(20px); opacity: 0; transition: .25s; pointer-events: none; }
+  .toast.on { transform: none; opacity: 1; } .toast b { color: var(--lime); }
+
+  /* round 2 */
+  .r2 { padding: 16px 18px 20px; gap: 10px; overflow: auto; }
+  .r2 h3, .res h3 { margin: 0; font-size: 22px; line-height: 1.1; } .r2 p { margin: 0; color: var(--dim); font-size: 13.5px; }
+  .slots { display: grid; gap: 6px; }
+  .slot { display: flex; align-items: center; gap: 10px; min-height: 44px; border: 2px dashed #c9bff0; border-radius: 14px; padding: 6px 10px; font-weight: 700; font-size: 14px; }
+  .slot b { width: 26px; height: 26px; border-radius: 8px; background: var(--ink); color: var(--lime); display: grid; place-items: center; font-size: 13px; flex: none; }
+  .slot.full { border-style: solid; border-color: var(--ink); background: var(--lime); }
+  .slot button { margin-left: auto; background: none; border: 0; cursor: pointer; font-size: 18px; }
+  .opts { display: grid; gap: 6px; }
+  .opts button { text-align: left; border: 1.5px solid #d9d1f5; background: #fff; border-radius: 12px; padding: 9px 12px; cursor: pointer; font-weight: 600; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+  .opts button:hover:not(:disabled) { border-color: var(--ink); } .opts button:disabled { opacity: .35; cursor: default; }
+  .opts button span { margin-left: auto; font: 500 11px "DM Mono", monospace; color: var(--dim); }
+  .ship { border: 0; border-radius: 16px; padding: 14px; font-weight: 800; font-size: 16px; background: var(--hot); color: #fff; cursor: pointer; box-shadow: 0 4px 0 var(--ink); }
+  .ship:disabled { background: #d9d1f5; color: #8a80a8; box-shadow: none; cursor: default; }
+
+  /* result */
+  .res { padding: 18px 18px 20px; gap: 10px; overflow: auto; }
+  .score { display: flex; align-items: baseline; gap: 8px; } .score b { font-size: 74px; line-height: .9; font-weight: 800; letter-spacing: -.04em; } .score span { font: 500 13px "DM Mono", monospace; color: var(--dim); }
+  .verdict { font: 700 26px Caveat, cursive; color: var(--hot); transform: rotate(-1.5deg); }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 13px; }
+  .cmp div { background: #fff; border: 1.5px solid #e1daf7; border-radius: 14px; padding: 10px; } .cmp h4 { margin: 0 0 6px; font: 500 10.5px "DM Mono", monospace; color: var(--dim); letter-spacing: .06em; }
+  .cmp ol { margin: 0; padding-left: 18px; font-weight: 600; line-height: 1.35; } .cmp li span { display: block; font: 500 10.5px "DM Mono", monospace; color: var(--dim); font-weight: 400; }
+  .again { display: flex; gap: 8px; } .again a, .again button { flex: 1; text-align: center; text-decoration: none; border: 2px solid var(--ink); border-radius: 14px; padding: 11px; font-weight: 800; font-size: 14px; background: #fff; cursor: pointer; }
+  .again a.p { background: var(--ink); color: var(--lime); }
+
+  /* right column: tally */
+  .tally h2 { font-size: 15px; margin: 0 0 4px; font-family: "DM Mono", monospace; font-weight: 500; letter-spacing: .06em; }
+  .tally .match { font-size: 54px; font-weight: 800; line-height: 1; letter-spacing: -.03em; } .tally .match small { font-size: 18px; color: var(--dim); font-weight: 600; letter-spacing: 0; }
+  .stacks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; height: 190px; margin: 18px 0 8px; }
+  .stack { position: relative; height: 100%; display: flex; flex-direction: column-reverse; align-items: center; }
+  .stack i { display: block; width: 74%; height: 13px; border-radius: 4px; border: 1.5px solid var(--ink); margin-top: -4px; animation: drop .35s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes drop { from { transform: translateY(-60px) rotate(8deg); opacity: 0; } }
+  .stack.x i:nth-child(odd) { transform: rotate(-3deg); } .stack.x i:nth-child(even) { transform: rotate(2deg); }
+  .slabels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; font: 500 11px "DM Mono", monospace; text-align: center; }
+  .slabels b { display: block; font: 800 20px "Bricolage Grotesque"; }
+  .reveal { margin-top: 18px; background: #fff; border: 2px solid var(--ink); border-radius: 18px; padding: 14px 16px; font-size: 14.5px; display: none; }
+  .reveal.on { display: block; animation: drop .4s; } .reveal b { background: var(--lime); padding: 0 4px; border-radius: 4px; }
+
+  /* story: one long receipt */
+  .story { max-width: 980px; margin: 0 auto; padding: 40px 22px 60px; }
+  .story > h2 { font-size: clamp(34px, 5vw, 60px); line-height: .95; letter-spacing: -.03em; margin: 0 0 30px; }
+  .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  .tile { background: #fff; border-radius: 26px; padding: 22px; border: 2px solid var(--ink); }
+  .tile h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.1; } .tile p { margin: 0; color: var(--dim); font-size: 15px; }
+  .t-a { grid-column: span 4; } .t-b { grid-column: span 2; background: var(--hot); color: #fff; } .t-b p { color: #ffe3ea; }
+  .t-c { grid-column: span 3; } .t-d { grid-column: span 3; background: var(--ink); color: #fff; } .t-d p { color: #cfc6ee; }
+  .t-e { grid-column: span 6; background: var(--lime); }
+  .big { font-size: 64px; font-weight: 800; line-height: .9; letter-spacing: -.04em; margin: 6px 0 10px; }
+  .cols { display: flex; align-items: flex-end; gap: 6px; height: 170px; margin-top: 16px; }
+  .cols div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; font: 500 10.5px "DM Mono", monospace; color: var(--dim); }
+  .cols div i { display: block; width: 100%; border-radius: 8px 8px 3px 3px; background: var(--lilac); transform-origin: bottom; transform: scaleY(0); transition: transform 1s cubic-bezier(.2,.8,.2,1); }
+  .cols div i.hot { background: var(--hot); } .cols div b { font-weight: 500; color: var(--ink); margin-bottom: 3px; }
+  .in .cols div i { transform: scaleY(1); }
+  .hb { display: grid; gap: 8px; margin-top: 14px; font-size: 14px; }
+  .hb div { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+  .hb s { grid-column: 1 / -1; display: block; height: 10px; border-radius: 6px; background: #eee8fb; text-decoration: none; overflow: hidden; } .t-d .hb s { background: #3a2d5c; }
+  .hb s u { display: block; height: 100%; width: 0; background: var(--hot); transition: width 1.2s cubic-bezier(.2,.8,.2,1); } .t-d .hb s u { background: var(--lime); }
+  .hb div span { font: 500 13px "DM Mono", monospace; text-align: right; white-space: nowrap; }
+  .rm { display: grid; gap: 10px; margin-top: 14px; counter-reset: r; }
+  .rm div { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 12px 14px; font-weight: 600; }
+  .rm div::before { counter-increment: r; content: counter(r); width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: var(--lime); display: grid; place-items: center; font-weight: 800; }
+  .rm div span { font: 500 12px "DM Mono", monospace; color: var(--dim); text-align: right; }
+  .foot { max-width: 980px; margin: 0 auto; padding: 10px 22px 60px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .foot a { text-decoration: none; border: 2px solid var(--ink); border-radius: 999px; padding: 10px 16px; font-weight: 700; background: #fff; }
+  .foot a.p { background: var(--ink); color: var(--lime); }
+  .more { max-width: 980px; margin: 0 auto; padding: 0 22px 60px; font: 500 12.5px "DM Mono", monospace; color: var(--dim); }
+  .more a { color: var(--ink); }
+  .tile.rv { opacity: 0; transform: translateY(24px); transition: .6s; } .tile.rv.in { opacity: 1; transform: none; }
+
+  @media (max-width: 1100px) { .play { grid-template-columns: 1fr 400px; } .tally { grid-column: 1 / -1; max-width: 640px; } }
+  @media (max-width: 760px) {
+    .bar { padding: 12px 14px; } .bar .h { display: none; }
+    .play { grid-template-columns: 1fr; padding: 4px 12px 40px; gap: 18px; min-height: 0; }
+    .lede h1 { font-size: 40px; margin: 10px 0 8px; } .lede p { font-size: 15px; margin-bottom: 0; } .keys, .note { display: none; }
+    .phone { width: 100%; height: 640px; min-height: 0; border-radius: 40px; padding: 10px; } .screen { border-radius: 32px; } .phone::before { top: 18px; }
+    .rc q { font-size: 17px; }
+    .stacks { height: 130px; }
+    .bento { grid-template-columns: 1fr; } .t-a, .t-b, .t-c, .t-d, .t-e { grid-column: auto; }
+    .rm div { grid-template-columns: 34px 1fr; } .rm div span { grid-column: 2; text-align: left; }
   }
-  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } .tile.rv { opacity: 1; transform: none; } .cols div i { transform: scaleY(1); } }
 </style>
 </head>
 <body>
-<section id="stage" class="pre" aria-label="Complaint Tower, a 3D game on NoiseFit reviews">
-  <div id="gl"></div>
-  <div class="nogl" id="nogl"><p>This game needs WebGL, which your browser has turned off. The story below has every number.</p></div>
-  <div class="hud top">
-    <a class="brand" href="https://case-files-pravin.vercel.app/">Complaint Tower<small>CASE FILES · PRAVIN KUMAR MAHATO</small></a>
-    <nav class="cases" aria-label="Case studies">
-      <a href="https://piku020505.github.io/bangalore-kitchen-gap/">Delivery kitchen</a>
-      <a href="https://piku020505.github.io/olist-late-deliveries/">Late deliveries</a>
-      <a href="https://piku020505.github.io/instacart-habits/">Weekly habit</a>
-      <a href="https://piku020505.github.io/noisefit-review-roadmap/" aria-current="page">Reviews to roadmap</a>
-      <a href="evidence.html">Full analysis</a>
-    </nav>
-  </div>
-  <div class="hud card left" id="left">
-    <div id="p1">
-      <div class="step">ROUND 1 · WATCH FIVE YEARS OF COMPLAINTS</div>
-      <div class="when" id="when">2021 H1</div>
-      <div class="meta" id="meta"></div>
-      <div class="ctl"><button id="play" aria-label="Pause">❚❚</button><input type="range" id="half" min="0" max="9" value="0" aria-label="Half-year"></div>
-      <p style="margin-top:10px">Each tower is a complaint theme. Its height is the share of that half-year's 1-2★ reviews mentioning it. Orbs are 1★ reviews raining in.</p>
-      <button class="btn" id="to2" disabled>Build the roadmap ▸</button>
+<div class="bar"><span>CASE FILES · PRAVIN KUMAR MAHATO</span><span class="h">NOISEFIT · PRODUCT CASE</span><a href="https://case-files-pravin.vercel.app/">All cases ↗</a></div>
+
+<section class="play" aria-label="Review sorting game">
+  <div class="lede">
+    <span class="kick">7,581 REAL PLAY STORE REVIEWS · 2021-2025</span>
+    <h1>Swipe the <em>complaints.</em></h1>
+    <p>You're the new PM on NoiseFit. Twelve real 1-2★ reviews just landed. Sort each one into a pile, then pick what the next quarter should fix. The data scores both calls.</p>
+    <div class="keys">
+      <span><b style="background:var(--hot)">→</b>Paywall / Gold</span>
+      <span><b style="background:var(--sky)">←</b>Pairing</span>
+      <span><b style="background:var(--mint)">↑</b>Sync</span>
+      <span><b style="background:var(--sun)">↓</b>Other bugs</span>
     </div>
-    <div id="p2" hidden>
-      <div class="step">ROUND 2 · YOU'RE THE PM</div>
-      <h2>Pick your top 3 fixes, in order.</h2>
-      <p>Tap towers or the chips. Scored against the 1★ reviews since July 2024 each theme would address.</p>
-      <div class="picks" id="picks"><div><i>1</i><span></span></div><div><i>2</i><span></span></div><div><i>3</i><span></span></div></div>
-      <div class="chips" id="chips"></div>
-      <button class="btn" id="lock" disabled>Lock my roadmap</button>
-    </div>
-    <div id="p3" hidden>
-      <div class="step">RESULT</div>
-      <div class="score" id="sc"></div>
-      <p id="sct"></p>
-      <div class="rank" id="rank"></div>
-      <button class="btn alt" id="again">Try again ↻</button>
+    <div class="note">swipe, tap a pile, or use arrow keys ↗</div>
+  </div>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>
+      <div class="apphd"><div class="ic">N</div><div><b>NoiseFit · Reviews</b><small>1-2★ · newest first</small></div><span class="ct" id="ct">1 / 12</span></div>
+
+      <div class="view on" id="v1">
+        <div class="deck" id="deck"></div>
+        <div class="piles" id="piles"></div>
+        <div class="toast" id="toast"></div>
+      </div>
+
+      <div class="view r2" id="v2">
+        <h3>Now build the roadmap.</h3>
+        <p>Pick the 3 fixes for next quarter, in order. The data ranks them by 1★ reviews since July 2024.</p>
+        <div class="slots" id="slots"></div>
+        <div class="opts" id="opts"></div>
+        <button class="ship" id="ship" disabled>Ship this roadmap</button>
+      </div>
+
+      <div class="view res" id="v3">
+        <h3>Your roadmap score</h3>
+        <div class="score"><b id="sc">0</b><span>/ 100</span></div>
+        <div class="verdict" id="verdict"></div>
+        <div class="cmp"><div><h4>YOURS</h4><ol id="yours"></ol></div><div><h4>THE DATA'S</h4><ol id="theirs"></ol></div></div>
+        <p id="why" style="margin:0;font-size:13.5px;color:var(--dim)"></p>
+        <div class="again"><button id="replay">Play again</button><a class="p" href="#story">Why ↓</a></div>
+      </div>
     </div>
   </div>
-  <div class="hud card right">
-    <div class="face">GOLD PAYWALL COMPLAINTS</div>
-    <div class="pw" id="pw">15%</div>
-    <p>of 1-2★ reviews this half-year mention watch faces or the paywall. Watch the mascot's mood.</p>
+
+  <div class="tally" aria-live="polite">
+    <h2>YOU VS THE DATA'S TAGS</h2>
+    <div class="match"><span id="m">0</span><small> / <span id="n">0</span> matched</small></div>
+    <div class="stacks" id="stacks"></div>
+    <div class="slabels" id="slabels"></div>
+    <div class="reveal" id="reveal"></div>
   </div>
-  <div class="intro" id="intro"><div>
-    <div class="k">PRODUCT CASE · 7,581 REAL NOISEFIT PLAY STORE REVIEWS · 2021-2025</div>
-    <h1>The app got better.<span>The reviews got angrier.</span></h1>
-    <p>Watch five years of complaints pour into eleven towers, then play PM: pick what to fix first and see how your roadmap compares with the data.</p>
-    <button class="go" id="go">Open the review floodgates ▸</button>
-    <a class="skip" href="#story">or skip to the findings ↓</a>
-  </div></div>
 </section>
 
-<main class="story" id="story">
-  <section class="beat">
-    <div class="k rv">01 · THE TWIST</div>
-    <h2 class="rv">Pairing and sync <em>got fixed.</em> Then the paywall arrived.</h2>
-    <div class="vs rv">
-      <div style="background:var(--lil)"><b>17%</b><span>of 1-2★ reviews mentioned watch faces or the paywall in 2021-22</span></div>
-      <div style="background:var(--lime)"><b>57%</b><span>did from July 2024 to December 2025</span></div>
-    </div>
-  </section>
-  <section class="beat">
-    <div class="k rv">02 · WHAT THEY'RE ANGRY ABOUT</div>
-    <h2 class="rv">It's the <em>watch faces.</em></h2>
-    <p class="rv">What the 400 paywall reviews since July 2024 actually mention:</p>
-    <div class="hb" id="pwb"></div>
-  </section>
-  <section class="beat">
-    <div class="k rv">03 · AGAINST THE PEERS</div>
-    <h2 class="rv">Nobody else <em>gets this complaint.</em></h2>
-    <p class="rv">Share of negative reviews mentioning watch faces or the paywall, NoiseFit against three health apps (same tagging, same years).</p>
-    <div class="hb" id="bench"></div>
-  </section>
-  <section class="beat end">
-    <div class="k rv">04 · THE ROADMAP</div>
-    <h2 class="rv">Make basic watch faces <em>free again.</em></h2>
-    <p class="rv">Your own photo plus the standard library, free. Keep Gold for premium faces and extras. It's a pricing and entitlement change, not a rebuild, and it targets the theme behind 426 one-star reviews since July 2024. Then keep investing in pairing (209), and fix support routing (101).</p>
-    <div class="ctas rv"><a class="p" href="#stage">Play again ↑</a><a href="evidence.html">Full analysis &amp; charts</a><a href="https://github.com/piku020505/noisefit-review-roadmap/blob/main/memo.md">Read the memo &amp; PRD</a><a href="https://github.com/piku020505/noisefit-review-roadmap">Code &amp; method</a></div>
-    <p class="fine rv">Data: public Google Play reviews of NoiseFit (2021-2025), tagged with an 11-theme keyword dictionary. Hand-checked on two random samples of 40 negative reviews: 87.5% and 85.7% of tags were correct. A review can mention several themes. In the game, one orb ≈ 4 one-star reviews.</p>
-  </section>
-</main>
-<footer>Complaint Tower · built by Pravin Kumar Mahato · data: Google Play reviews (public, Hugging Face) · 3D: three.js</footer>
+<section class="story" id="story">
+  <h2>The app got better.<br>The reviews got angrier.</h2>
+  <div class="bento">
+    <div class="tile t-a rv"><h3>Gold paywall mentions per half-year</h3><p>Reviews that mention Gold, subscriptions or membership. Almost none until 2024, then it took over.</p><div class="cols" id="cols"></div></div>
+    <div class="tile t-b rv"><h3>Share of 1-2★ reviews about the paywall</h3><div class="big" id="b-pw"></div><p id="b-pw-t"></p></div>
+    <div class="tile t-c rv"><h3>What people want unlocked</h3><p id="pw-n"></p><div class="hb" id="pw"></div></div>
+    <div class="tile t-d rv"><h3>Meanwhile, engineering fixed things</h3><p>Share of 1-2★ reviews, 2021-22 against Jul 2024 to Dec 2025.</p><div class="hb" id="fixed"></div></div>
+    <div class="tile t-e rv"><h3>The roadmap I'd ship</h3><p>Ranked by 1★ reviews since July 2024. Effort is my own estimate as a PM, not a measured number.</p><div class="rm" id="rm"></div></div>
+    <div class="tile t-c rv"><h3>Against other health apps</h3><p>Share of each app's 1-2★ reviews that mention the paywall (all years).</p><div class="hb" id="peers"></div></div>
+    <div class="tile t-c rv"><h3>How the tags were checked</h3><p id="chk"></p></div>
+  </div>
+</section>
+<div class="foot"><a class="p" href="https://github.com/piku020505/noisefit-review-roadmap/blob/main/memo.md">Read the memo + PRD</a><a href="evidence.html">Full analysis</a><a href="https://github.com/piku020505/noisefit-review-roadmap">Code</a></div>
+<div class="more">Other cases: <a href="https://piku020505.github.io/bangalore-kitchen-gap/">Kitchen Wars</a> · <a href="https://piku020505.github.io/olist-late-deliveries/">Night Shift</a> · <a href="https://piku020505.github.io/instacart-habits/">Habit Garden</a> · <a href="https://case-files-pravin.vercel.app/">All case files</a></div>
 
-<script>const D = /*DATA*/null;</script>
-<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
 <script>
+const D = /*DATA*/null;
 (function () {
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function el(t, c, x, p) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (p) p.appendChild(e); return e; }
-  function bars(id, rows) { var H = document.getElementById(id), mx = Math.max.apply(null, rows.map(function (r) { return r[1]; }));
-    rows.forEach(function (r) { var d = el("div", "rv" + (r[2] ? " me" : ""), null, H); el("span", null, r[0], d); var t = el("div", "t", null, d); var i = el("i", null, null, t); i.dataset.w = 100 * r[1] / mx; el("b", null, r[1].toFixed(1) + "%", d); }); }
-  bars("pwb", D.paywall.map(function (p) { return [p.what_people_mention, p.share_pct, p.share_pct > 50]; }));
-  var b = D.bench["Watch faces & paywall"]; bars("bench", Object.keys(b).sort(function (x, y) { return b[y] - b[x]; }).map(function (k) { return [k, b[k], k === "NoiseFit"]; }));
-  function show(e) { e.classList.add("in"); e.querySelectorAll("[data-w]").forEach(function (i) { i.style.width = i.dataset.w + "%"; }); }
-  var items = document.querySelectorAll(".rv");
-  if (reduce || !("IntersectionObserver" in window)) { items.forEach(show); return; }
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }); }, { threshold: .2 });
-  items.forEach(function (i) { io.observe(i); });
+  const $ = (id) => document.getElementById(id);
+  const el = (t, c, x, p) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (p) p.appendChild(e); return e; };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PILES = { paywall: { name: "Paywall", sub: "Gold, faces", col: "var(--hot)", key: "ArrowRight", dir: [1, 0] },
+    pairing: { name: "Pairing", sub: "connect", col: "var(--sky)", key: "ArrowLeft", dir: [-1, 0] },
+    sync: { name: "Sync", sub: "data lost", col: "var(--mint)", key: "ArrowUp", dir: [0, -1] },
+    other: { name: "Other", sub: "bugs", col: "var(--sun)", key: "ArrowDown", dir: [0, 1] } };
+  const ORDER = ["paywall", "pairing", "sync", "other"];
+  const cards = D.cards, N = cards.length;
+  let i = 0, matched = 0, busy = false; const mine = { paywall: 0, pairing: 0, sync: 0, other: 0 };
+
+  // pile buttons + stacks
+  ORDER.forEach((k) => { const P = PILES[k]; const b = el("button", null, null, $("piles")); b.style.background = P.col; b.style.color = k === "paywall" ? "#fff" : "var(--ink)";
+    b.appendChild(document.createTextNode(P.name)); el("small", null, ({ ArrowRight: "→", ArrowLeft: "←", ArrowUp: "↑", ArrowDown: "↓" })[P.key] + " " + P.sub, b);
+    b.addEventListener("click", () => sort(k));
+    const s = el("div", "stack x", null, $("stacks")); s.id = "st-" + k; const l = el("div", null, null, $("slabels")); const c = el("b", null, "0", l); c.id = "sl-" + k; l.appendChild(document.createTextNode(P.name)); });
+
+  function stars(n, p) { const s = el("div", "stars", null, p); for (let k = 0; k < 5; k++) { if (k < n) s.appendChild(document.createTextNode("★")); else el("i", null, "★", s); } }
+  function makeCard(c, back) { const r = el("div", "rc" + (back ? " back" : "")); const w = el("div", "who", null, r); el("div", "av", "?", w); w.appendChild(document.createTextNode("Play Store user · " + c.month));
+    stars(c.stars, r); el("q", null, c.text, r); el("div", "src", "Real review, quoted as written. Name removed.", r); const st = el("div", "stamp", "", r); r._stamp = st; return r; }
+  let cur = null;
+  function deal() { $("deck").textContent = ""; if (i >= N) return; if (i + 1 < N) $("deck").appendChild(makeCard(cards[i + 1], true)); cur = makeCard(cards[i]); $("deck").appendChild(cur); bindDrag(cur); $("ct").textContent = (i + 1) + " / " + N; }
+  function toast(html) { const t = $("toast"); t.textContent = ""; html.forEach((x) => { if (typeof x === "string") t.appendChild(document.createTextNode(x)); else el("b", null, x.b, t); }); t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 1500); }
+  function sort(k) { if (busy || i >= N || !cur) return; busy = true; const c = cards[i], P = PILES[k], ok = c.pile === k;
+    if (ok) matched++; mine[k]++;
+    cur._stamp.textContent = P.name.toUpperCase(); cur._stamp.style.color = cur._stamp.style.borderColor = k === "sync" ? "#0f9b74" : k === "other" ? "#c98500" : P.col; cur._stamp.style.opacity = 1;
+    const [dx, dy] = P.dir; cur.style.transition = reduce ? "none" : "transform .45s cubic-bezier(.5,0,.8,.4), opacity .45s"; cur.style.transform = `translate(${dx * 520}px, ${dy * 700}px) rotate(${dx * 24}deg)`; cur.style.opacity = 0;
+    const st = $("st-" + k); const chip = el("i", null, null, st); chip.style.background = P.col; $("sl-" + k).textContent = mine[k];
+    $("m").textContent = matched; $("n").textContent = i + 1;
+    toast(ok ? [{ b: "✓ " }, "The data tagged it ", { b: P.name }, " too."] : ["The data tagged this one ", { b: PILES[c.pile].name }, "."]);
+    i++; setTimeout(() => { busy = false; if (i < N) deal(); else endRound1(); }, reduce ? 50 : 420); }
+  function bindDrag(card) { let sx = 0, sy = 0, on = false;
+    card.addEventListener("pointerdown", (e) => { on = true; sx = e.clientX; sy = e.clientY; card.setPointerCapture(e.pointerId); card.style.transition = "none"; card.style.cursor = "grabbing"; });
+    card.addEventListener("pointermove", (e) => { if (!on) return; const dx = e.clientX - sx, dy = e.clientY - sy; card.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx / 18}deg)`;
+      const k = pick(dx, dy, 40); card._stamp.style.opacity = k ? Math.min(1, Math.hypot(dx, dy) / 120) : 0; if (k) { card._stamp.textContent = PILES[k].name.toUpperCase(); card._stamp.style.color = card._stamp.style.borderColor = "var(--ink)"; } });
+    const up = (e) => { if (!on) return; on = false; card.style.cursor = ""; const dx = e.clientX - sx, dy = e.clientY - sy, k = pick(dx, dy, 90);
+      if (k) sort(k); else { card.style.transition = "transform .3s cubic-bezier(.3,1.6,.5,1)"; card.style.transform = ""; card._stamp.style.opacity = 0; } };
+    card.addEventListener("pointerup", up); card.addEventListener("pointercancel", up); }
+  function pick(dx, dy, min) { if (Math.hypot(dx, dy) < min) return null; return Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "paywall" : "pairing") : (dy < 0 ? "sync" : "other"); }
+  addEventListener("keydown", (e) => { if (!$("v1").classList.contains("on")) return; const k = ORDER.find((x) => PILES[x].key === e.key); if (k && document.activeElement.tagName !== "INPUT") { e.preventDefault(); sort(k); } });
+
+  const TH = D.themes.slice().sort((a, b) => b.one_star_reviews_since_jul_2024 - a.one_star_reviews_since_jul_2024);
+  const pwT = TH.find((t) => t.theme === "Watch faces & paywall");
+  function endRound1() { const n = cards.filter((c) => c.pile === "paywall").length;
+    const r = $("reveal"); r.textContent = ""; r.appendChild(document.createTextNode("You matched " + matched + " of " + N + ". The deck mirrors the real mix: since July 2024, ")); el("b", null, Math.round(pwT.share_of_negative_since_jul_2024_pct) + "% of 1-2★ reviews", r);
+    r.appendChild(document.createTextNode(" mention the paywall, up from " + Math.round(pwT.share_of_negative_2021_22_pct) + "% in 2021-22. That's why " + n + " of these " + N + " cards were about Gold.")); r.classList.add("on");
+    setTimeout(() => { $("v1").classList.remove("on"); $("v2").classList.add("on"); $("ct").textContent = "Roadmap"; }, reduce ? 0 : 900); }
+
+  // round 2
+  const SHOW = TH.slice(0, 7), NAME = { "Watch faces & paywall": "Free basic watch faces", "Pairing & connection": "Fix pairing & connection", "Customer support": "Fix support routing", "Data not syncing": "Fix data sync",
+    "Health metrics (sleep, HR, steps)": "Improve sleep / HR / step accuracy", "Watch hardware faults": "Watch hardware faults", "Slow, crashes, blank screens": "Stop crashes & blank screens" };
+  const shuffled = [3, 0, 5, 1, 6, 2, 4].map((k) => SHOW[k]);
+  let chosen = [];
+  function draw2() { $("slots").textContent = ""; for (let k = 0; k < 3; k++) { const t = chosen[k]; const s = el("div", "slot" + (t ? " full" : ""), null, $("slots")); el("b", null, k + 1, s);
+      s.appendChild(document.createTextNode(t ? NAME[t.theme] : "Pick a fix below")); if (t) { const x = el("button", null, "×", s); x.setAttribute("aria-label", "Remove"); x.addEventListener("click", () => { chosen = chosen.filter((c) => c !== t); draw2(); }); } }
+    $("opts").textContent = ""; shuffled.forEach((t) => { const b = el("button", null, "+ " + NAME[t.theme], $("opts")); b.disabled = chosen.includes(t) || chosen.length >= 3;
+      b.addEventListener("click", () => { chosen.push(t); draw2(); }); });
+    $("ship").disabled = chosen.length < 3; }
+  $("ship").addEventListener("click", () => { const best = TH.slice(0, 3).reduce((a, t) => a + t.one_star_reviews_since_jul_2024, 0), got = chosen.reduce((a, t) => a + t.one_star_reviews_since_jul_2024, 0);
+    let s = Math.round(got / best * 100); if (chosen[0] !== TH[0]) s = Math.max(0, s - 10);
+    $("v2").classList.remove("on"); $("v3").classList.add("on"); $("ct").textContent = "Result";
+    const sc = $("sc"), t0 = performance.now(); (function tick(t) { const p = Math.min(1, (t - t0) / 900); sc.textContent = Math.round(s * (1 - Math.pow(1 - p, 3))); if (p < 1 && !reduce) requestAnimationFrame(tick); else sc.textContent = s; })(t0);
+    $("verdict").textContent = s >= 95 ? "Ship it. That's the data's roadmap." : s >= 75 ? "Close. One pick costs you." : "The reviews would disagree.";
+    [["yours", chosen], ["theirs", TH.slice(0, 3)]].forEach(([id, list]) => { $(id).textContent = ""; list.forEach((t) => { const li = el("li", null, NAME[t.theme], $(id)); el("span", null, t.one_star_reviews_since_jul_2024 + " 1★ reviews", li); }); });
+    $("why").textContent = "Score = 1★ reviews your 3 fixes would address since July 2024, out of the best possible " + best + "." + (chosen[0] !== TH[0] ? " Minus 10 for not putting the paywall first: it's the biggest and the cheapest to fix." : ""); });
+  $("replay").addEventListener("click", () => { i = 0; matched = 0; chosen = []; ORDER.forEach((k) => { mine[k] = 0; $("st-" + k).textContent = ""; $("sl-" + k).textContent = "0"; }); $("m").textContent = 0; $("n").textContent = 0; $("reveal").classList.remove("on");
+    $("v3").classList.remove("on"); $("v1").classList.add("on"); draw2(); deal(); });
+  draw2(); deal();
+
+  // story
+  const H = D.halves, mx = Math.max(...H.map((h) => h.paywall_mentions));
+  H.forEach((h) => { const c = el("div", null, null, $("cols")); el("b", null, h.paywall_mentions, c); const bar = el("i", h.paywall_mentions > 50 ? "hot" : "", null, c); bar.style.height = Math.max(2, h.paywall_mentions / mx * 130) + "px"; c.appendChild(document.createTextNode(h.half.replace("20", "'"))); });
+  $("b-pw").textContent = Math.round(pwT.share_of_negative_2021_22_pct) + "% → " + Math.round(pwT.share_of_negative_since_jul_2024_pct) + "%";
+  $("b-pw-t").textContent = "From 2021-22 to July 2024 - Dec 2025. Paywall reviews average " + D.summary.paywall_reviews_avg_rating + "★.";
+  function hbars(id, rows, max) { rows.forEach(([label, v, txt]) => { const d = el("div", null, null, $(id)); el("b", null, label, d).style.fontWeight = 600; el("span", null, txt, d); const s = el("s", null, null, d); const u = el("u", null, null, s); u.dataset.w = Math.min(100, v / max * 100); }); }
+  $("pw-n").textContent = "Out of " + D.summary.paywall_reviews_since_jul_2024 + " paywall reviews since July 2024 (one review can mention several).";
+  hbars("pw", D.paywall.slice(0, 4).map((p) => [p.what_people_mention, p.share_pct, p.share_pct + "%"]), 100);
+  hbars("fixed", ["Pairing & connection", "Data not syncing"].map((t) => { const x = D.themes.find((y) => y.theme === t); return [t + ": " + Math.round(x.share_of_negative_2021_22_pct) + "% → " + Math.round(x.share_of_negative_since_jul_2024_pct) + "%", x.share_of_negative_since_jul_2024_pct, Math.round(x.change_pts) + " pts"]; }), 60);
+  const pb = D.bench["Watch faces & paywall"]; hbars("peers", Object.keys(pb).sort((a, b) => pb[b] - pb[a]).map((k) => [k, pb[k], pb[k] + "%"]), 30);
+  [["Make basic watch-face customisation free again; keep Gold for premium faces", TH[0], "Small"], ["Keep investing in pairing: in-app diagnostics and a guided re-pair", TH[1], "Large"], ["Fix support routing: in-app tickets with a visible status", TH[2], "Medium"]].forEach(([t, th, eff]) => {
+    const d = el("div", null, null, $("rm")); el("b", null, t, d).style.fontWeight = 600; el("span", null, th.one_star_reviews_since_jul_2024 + " 1★ · effort " + eff, d); });
+  const ck = D.check; $("chk").textContent = "Themes are tagged with a keyword dictionary. I hand-checked two random samples of " + ck[0].reviews_checked + " negative reviews: " + ck.map((c) => c.precision_pct + "%").join(" and ") + " of tags were right. The " + N + " cards above are real reviews that match exactly one theme.";
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); e.target.querySelectorAll("u[data-w]").forEach((u) => { u.style.width = u.dataset.w + "%"; }); io.unobserve(e.target); } }), { threshold: .2 });
+  document.querySelectorAll(".rv").forEach((t) => io.observe(t));
 })();
-</script>
-<script type="module">
-import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
-
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const $ = (id) => document.getElementById(id);
-const el = (t, c, x, p) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (p) p.appendChild(e); return e; };
-const H = D.halves, SH = D.shareByHalf, TH = Object.keys(SH);
-const SHORT = { "Pairing & connection": "Pairing", "Data not syncing": "Sync", "Login & account errors": "Login", "Broke after an update": "Updates", "Notifications": "Notifications",
-  "Watch faces & paywall": "Watch faces & Gold", "Health metrics (sleep, HR, steps)": "Health data", "Slow, crashes, blank screens": "Crashes", "Customer support": "Support",
-  "Phone battery drain": "Battery", "Watch hardware faults": "Hardware" };
-const PAL = [0xb9a8ff, 0x8fd3ff, 0xffb5c8, 0xffd59e, 0xa8f0c6, 0xd8e34a, 0xc9b8ff, 0xffc9a8, 0x9fe1e7, 0xf3c6ff, 0xcfd8a0];
-const ONE = {}; D.themes.forEach((t) => { ONE[t.theme] = t.one_star_reviews_since_jul_2024; });
-
-let gl = true; try { const t = document.createElement("canvas"); gl = !!(t.getContext("webgl2") || t.getContext("webgl")); } catch (e) { gl = false; }
-if (!gl) $("nogl").style.display = "grid";
-const host = $("gl");
-const renderer = gl ? new THREE.WebGLRenderer({ antialias: true, alpha: true }) : null;
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(40, 1, .1, 500); camera.position.set(0, 60, 95);
-let controls, labels;
-if (gl) { renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; host.appendChild(renderer.domElement);
-  labels = new CSS2DRenderer(); Object.assign(labels.domElement.style, { position: "absolute", inset: "0", pointerEvents: "none" }); host.appendChild(labels.domElement);
-  controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.enableZoom = false; controls.enablePan = false; controls.maxPolarAngle = 1.3; controls.minPolarAngle = .5;
-  controls.target.set(0, 10, 0); controls.autoRotate = !reduce; controls.autoRotateSpeed = .4;
-  if (matchMedia("(pointer: coarse)").matches) { controls.enableRotate = false; renderer.domElement.style.touchAction = "pan-y"; } }
-scene.add(new THREE.HemisphereLight(0xffffff, 0xb9a8ff, 1.6));
-const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(30, 80, 50); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60 }); scene.add(sun);
-const floor = new THREE.Mesh(new THREE.CylinderGeometry(48, 48, 2, 64), new THREE.MeshStandardMaterial({ color: 0xfffdf8, roughness: .9 })); floor.position.y = -1; floor.receiveShadow = true; scene.add(floor);
-const rim = new THREE.Mesh(new THREE.TorusGeometry(48, .8, 12, 96), new THREE.MeshStandardMaterial({ color: 0x2a0d12 })); rim.rotation.x = Math.PI / 2; scene.add(rim);
-
-// towers
-const T = {}, R = 30;
-TH.forEach((t, i) => { const a = i / TH.length * Math.PI * 2 - Math.PI / 2, x = Math.cos(a) * R, z = Math.sin(a) * R;
-  const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
-  const glass = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 40, 32, 1, true), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .18, roughness: .1, side: THREE.DoubleSide, depthWrite: false }));
-  glass.position.y = 20; g.add(glass);
-  const fillG = new THREE.CylinderGeometry(3, 3, 1, 32); fillG.translate(0, .5, 0);
-  const fill = new THREE.Mesh(fillG, new THREE.MeshStandardMaterial({ color: PAL[i], roughness: .35 })); fill.castShadow = true; fill.scale.y = .01; g.add(fill);
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(4, 4.2, 1.2, 32), new THREE.MeshStandardMaterial({ color: 0x2a0d12 })); base.position.y = .6; g.add(base);
-  const div = el("div", "lbl"); el("span", null, SHORT[t] + " ", div); const v = el("b", null, "", div); const lab = new CSS2DObject(div); g.add(lab);
-  fill.userData.t = glass.userData.t = base.userData.t = t;
-  T[t] = { g, fill, glass, lab, div, v, h: .01, th: .01, x, z }; });
-
-// mascot watch in the middle
-const watch = new THREE.Group(); watch.position.set(0, 14, 0); scene.add(watch);
-const faceC = document.createElement("canvas"); faceC.width = faceC.height = 256; const fx = faceC.getContext("2d"); const faceTex = new THREE.CanvasTexture(faceC); faceTex.colorSpace = THREE.SRGBColorSpace;
-const bodyMat = new THREE.MeshStandardMaterial({ color: 0xb9a8ff, roughness: .4 });
-const body = new THREE.Mesh(new THREE.BoxGeometry(14, 16, 4, 1, 1, 1), bodyMat); body.castShadow = true; watch.add(body);
-const screen = new THREE.Mesh(new THREE.PlaneGeometry(11, 13), new THREE.MeshBasicMaterial({ map: faceTex })); screen.position.z = 2.05; watch.add(screen);
-const screen2 = screen.clone(); screen2.rotation.y = Math.PI; screen2.position.z = -2.05; watch.add(screen2);
-const strapM = new THREE.MeshStandardMaterial({ color: 0x2a0d12, roughness: .6 });
-[11, -11].forEach((y) => { const s = new THREE.Mesh(new THREE.BoxGeometry(8, 7, 2.6), strapM); s.position.y = y; watch.add(s); });
-// gold padlock
-const lock = new THREE.Group(); const lb = new THREE.Mesh(new THREE.BoxGeometry(5, 4.4, 2), new THREE.MeshStandardMaterial({ color: 0xd8e34a, metalness: .5, roughness: .3 })); lock.add(lb);
-const shackle = new THREE.Mesh(new THREE.TorusGeometry(1.6, .45, 12, 24, Math.PI), new THREE.MeshStandardMaterial({ color: 0x2a0d12, metalness: .6, roughness: .3 })); shackle.position.y = 2.2; lock.add(shackle);
-lock.position.set(7.5, -6, 3); watch.add(lock);
-function drawFace(mood) { fx.fillStyle = "#fffdf8"; fx.fillRect(0, 0, 256, 256); fx.strokeStyle = "#2a0d12"; fx.lineWidth = 12; fx.lineCap = "round";
-  fx.fillStyle = "#ffb5b5"; fx.beginPath(); fx.arc(58, 150, 16, 0, 7); fx.arc(198, 150, 16, 0, 7); fx.fill();
-  fx.beginPath();
-  if (mood === 0) { fx.arc(88, 112, 18, Math.PI * 1.1, Math.PI * 1.9); fx.moveTo(150, 106); fx.arc(168, 112, 18, Math.PI * 1.1, Math.PI * 1.9); fx.moveTo(98, 160); fx.quadraticCurveTo(128, 196, 158, 160); }
-  else if (mood === 1) { fx.moveTo(72, 110); fx.lineTo(104, 110); fx.moveTo(152, 110); fx.lineTo(184, 110); fx.moveTo(100, 172); fx.lineTo(156, 172); }
-  else { fx.moveTo(70, 96); fx.lineTo(106, 112); fx.moveTo(186, 96); fx.lineTo(150, 112); fx.moveTo(96, 186); fx.quadraticCurveTo(128, 150, 160, 186); }
-  fx.stroke(); faceTex.needsUpdate = true; }
-let mood = -1;
-
-// orbs (1-star reviews)
-const ON = 500, orbs = [], orbG = new THREE.SphereGeometry(.7, 12, 10), orbM = new THREE.MeshStandardMaterial({ color: 0xec4647, emissive: 0xec4647, emissiveIntensity: .4, roughness: .3 });
-const orbI = new THREE.InstancedMesh(orbG, orbM, ON); orbI.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(orbI);
-const dm = new THREE.Object3D(); for (let i = 0; i < ON; i++) { orbs.push({ on: false }); dm.position.set(0, -99, 0); dm.updateMatrix(); orbI.setMatrixAt(i, dm.matrix); }
-let ofree = 0;
-function rain(t) { const o = orbs[ofree++ % ON]; const tw = T[t]; Object.assign(o, { on: true, t, x: tw.x + (Math.random() - .5) * 4, z: tw.z + (Math.random() - .5) * 4, y: 60 + Math.random() * 20, vy: 0 }); }
-
-// ---- round 1: time machine
-let k = 0, playing = false, timer = null, seen = 0;
-function setHalf(i, spawn) { k = i; $("half").value = i; const h = H[i]; $("when").textContent = h.half;
-  const M = $("meta"); M.textContent = ""; el("span", null, "★ " + h.avg_rating.toFixed(2) + " avg", M); el("span", null, h.reviews.toLocaleString("en-US") + " reviews", M); el("span", null, Math.round(h.one_star_pct) + "% are 1★", M);
-  const top = TH.slice().sort((a, b) => SH[b][i] - SH[a][i]).slice(0, 3);
-  TH.forEach((t) => { const v = SH[t][i]; T[t].th = .01 + v * .55; T[t].v.textContent = Math.round(v) + "%"; T[t].div.classList.toggle("hot", top.indexOf(t) > -1); });
-  const pw = SH["Watch faces & paywall"][i]; $("pw").textContent = Math.round(pw) + "%";
-  const m = pw > 40 ? 2 : pw > 18 ? 1 : 0; if (m !== mood) { mood = m; drawFace(m); bodyMat.color.set(m === 2 ? 0xec4647 : m === 1 ? 0xd8e34a : 0xb9a8ff); }
-  if (spawn && gl) { const ones = h.reviews * h.one_star_pct / 100, n = Math.round(ones / 4), tot = TH.reduce((a, t) => a + SH[t][i], 0);
-    for (let j = 0; j < n; j++) { let r = Math.random() * tot, pick = TH[0]; for (const t of TH) { r -= SH[t][i]; if (r <= 0) { pick = t; break; } } setTimeout(() => rain(pick), reduce ? 0 : Math.random() * 1500); } }
-  seen = Math.max(seen, i); if (seen >= 9) $("to2").disabled = false; }
-function play() { playing = true; $("play").textContent = "❚❚"; $("play").setAttribute("aria-label", "Pause"); if (k >= 9) setHalf(0, true);
-  clearInterval(timer); timer = setInterval(() => { if (k >= 9) { stop(); return; } setHalf(k + 1, true); }, reduce ? 300 : 1700); }
-function stop() { playing = false; clearInterval(timer); $("play").textContent = "▶"; $("play").setAttribute("aria-label", "Play"); }
-$("play").addEventListener("click", () => playing ? stop() : play());
-$("half").addEventListener("input", (e) => { stop(); setHalf(+e.target.value, true); });
-
-// ---- round 2: roadmap
-let picks = [];
-const CH = $("chips"), chipBtn = {};
-TH.forEach((t) => { const b = el("button", null, SHORT[t], CH); chipBtn[t] = b; b.addEventListener("click", () => pick(t)); });
-function pick(t) { if ($("p2").hidden || picks.indexOf(t) > -1 || picks.length >= 3) return; picks.push(t); renderPicks(); }
-function renderPicks() { $("picks").querySelectorAll("div").forEach((d, i) => { d.querySelector("span").textContent = picks[i] ? SHORT[picks[i]] : ""; d.classList.toggle("f", !!picks[i]); });
-  TH.forEach((t) => { chipBtn[t].disabled = picks.indexOf(t) > -1; T[t].div.classList.toggle("pick", picks.indexOf(t) > -1); }); $("lock").disabled = picks.length < 3; }
-$("to2").addEventListener("click", () => { stop(); setHalf(9, false); $("p1").hidden = true; $("p2").hidden = false; picks = []; renderPicks(); });
-$("lock").addEventListener("click", () => {
-  const order = TH.slice().sort((a, b) => ONE[b] - ONE[a]); const top3 = order.slice(0, 3);
-  const covered = picks.reduce((a, t) => a + ONE[t], 0), best = top3.reduce((a, t) => a + ONE[t], 0);
-  const score = Math.round(100 * covered / best) - (picks[0] === order[0] ? 0 : 10);
-  $("sc").textContent = Math.max(0, score) + "/100";
-  $("sct").textContent = (picks[0] === order[0] ? "You put the paywall first, like the data. " : "Your #1 isn't the data's #1: watch faces & Gold, behind " + ONE[order[0]] + " one-star reviews since July 2024. ")
-    + "Your three fixes address " + covered + " one-star reviews since July 2024; the data's top three address " + best + ".";
-  const RK = $("rank"); RK.textContent = ""; const mx = ONE[order[0]];
-  order.slice(0, 6).forEach((t, i) => { const d = el("div", picks.indexOf(t) > -1 ? "me" : null, null, RK); el("span", null, String(i + 1), d); const w = el("div", null, null, d);
-    el("div", null, SHORT[t], w); const tr = el("div", "t", null, w); const b = el("i", null, null, tr); b.style.width = (100 * ONE[t] / mx) + "%"; el("b", null, String(ONE[t]), d); });
-  $("p2").hidden = true; $("p3").hidden = false; });
-$("again").addEventListener("click", () => { $("p3").hidden = true; $("p2").hidden = false; picks = []; renderPicks(); });
-
-// picking towers
-const ray = new THREE.Raycaster(), mv = new THREE.Vector2();
-if (gl) { let dn = null; renderer.domElement.addEventListener("pointerdown", (e) => { dn = [e.clientX, e.clientY]; });
-  renderer.domElement.addEventListener("pointerup", (e) => { if (!dn || Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 6) return; const r = renderer.domElement.getBoundingClientRect();
-    mv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mv, camera);
-    const hit = ray.intersectObjects(TH.flatMap((t) => [T[t].glass, T[t].fill]), false)[0]; if (hit) pick(hit.object.userData.t); }); }
-
-// intro
-let started = false;
-function start() { if (started) return; started = true; $("intro").classList.add("off"); $("stage").classList.remove("pre"); setHalf(0, true); setTimeout(play, reduce ? 0 : 900); }
-$("go").addEventListener("click", start); $("intro").querySelector(".skip").addEventListener("click", () => { started = true; $("intro").classList.add("off"); setHalf(9, false); $("to2").disabled = false; });
-drawFace(0); TH.forEach((t) => { T[t].v.textContent = ""; });
-
-function size() { if (!gl) return; const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h); labels.setSize(w, h); camera.aspect = w / h;
-  camera.fov = w < 700 ? 70 : 40; camera.position.set(0, w < 700 ? 75 : 60, w < 700 ? 110 : 95); camera.updateProjectionMatrix(); }
-addEventListener("resize", size); size();
-let visible = true; new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe($("stage"));
-let last = performance.now();
-function frame(now) { requestAnimationFrame(frame); const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; if (!gl || !visible) return;
-  TH.forEach((t) => { const w = T[t]; w.h += (w.th - w.h) * Math.min(1, dt * 4); w.fill.scale.y = Math.max(.01, w.h); w.lab.position.y = Math.max(w.h, 2) + 3; });
-  for (let i = 0; i < ON; i++) { const o = orbs[i]; if (!o.on) continue; o.vy -= 60 * dt; o.y += o.vy * dt; const floorY = T[o.t].h + .7;
-    if (o.y <= floorY) { o.on = false; dm.position.set(0, -99, 0); } else dm.position.set(o.x, o.y, o.z); dm.updateMatrix(); orbI.setMatrixAt(i, dm.matrix); }
-  orbI.instanceMatrix.needsUpdate = true;
-  watch.rotation.y += dt * .5; watch.position.y = 14 + Math.sin(now / 600) * 1.2 + (mood === 2 ? Math.sin(now / 40) * .25 : 0);
-  lock.rotation.z = Math.sin(now / 300) * .15;
-  controls.update(); renderer.render(scene, camera); labels.render(scene, camera); }
-requestAnimationFrame(frame);
 </script>
 </body>
 </html>
