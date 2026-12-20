@@ -58,6 +58,13 @@ python src/build_page.py
 - The Gold launch date is inferred from when complaints first appear, not taken from release notes.
 - No raw reviews or reviewer names are committed. The repo has aggregates plus the 12 short review quotes used in the game (text only, no names).
 
+## What I'd do next
+
+1. **Run the test from the PRD.** Make basic watch faces free for a test group, keep a control, and track Gold revenue alongside the in-app rating prompt, so the revenue trade-off has a number before rollout.
+2. **Check device support.** Confirm which older watches can show custom photo faces before promising the feature.
+3. **Widen the sources.** Add App Store reviews and, if available, support tickets, to see whether the same themes lead outside Google Play.
+4. **Re-run every quarter.** The pipeline is cheap to re-run. A quarterly refresh would show whether the paywall share falls after the change and catch the next theme early.
+
 ## Other cases in this series
 
 All four, played as games: **[Case Files](https://case-files-pravin.vercel.app/)**
