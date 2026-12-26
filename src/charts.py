@@ -57,9 +57,9 @@ def shift():
     ax.set_yticks(list(y), t["theme"], fontsize=9.5)
     ax.set_xlim(0, 68); ax.set_xlabel("Share of 1-2 star reviews that mention the theme, %"); clean(ax, "x")
     ax.legend(frameon=False, loc="lower right", fontsize=9)
-    fig.suptitle("Pairing and sync complaints fell by about 20 points each. Paywall complaints rose by 41",
+    fig.suptitle("Watch-face and paywall complaints rose 41 points and squeezed the share of everything else",
                  x=0.02, ha="left", fontsize=12, color=INK, weight="bold")
-    ax.set_title("NoiseFit 1-2 star reviews: 2021-2022 against the last 18 months. Label shows the recent share.",
+    ax.set_title("NoiseFit 1-2 star reviews. With watch-face and paywall reviews set aside, pairing is flat (48% to 50%) and sync still falls (30% to 16%).",
                  loc="left", fontsize=8.5, color=INK2)
     fig.tight_layout()
     fig.savefig(CH / "2-theme-shift.png")

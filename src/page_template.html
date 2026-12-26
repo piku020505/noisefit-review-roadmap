@@ -14,10 +14,10 @@
 
 
 
-<meta name="description" content="Product case on 7,581 NoiseFit reviews: paywall complaints went from 17% to 57% of bad reviews. Ranked roadmap and PRD.">
+<meta name="description" content="Product case on 7,581 NoiseFit reviews: paywall complaints went from under 1% to 41% of bad reviews. Ranked roadmap and PRD.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="From app reviews to a roadmap: NoiseFit">
-<meta property="og:description" content="Product case on 7,581 NoiseFit reviews: paywall complaints went from 17% to 57% of bad reviews. Ranked roadmap and PRD.">
+<meta property="og:description" content="Product case on 7,581 NoiseFit reviews: paywall complaints went from under 1% to 41% of bad reviews. Ranked roadmap and PRD.">
 <meta property="og:url" content="https://piku020505.github.io/noisefit-review-roadmap/">
 <meta property="og:image" content="https://piku020505.github.io/noisefit-review-roadmap/cover.png">
 <meta property="og:image:width" content="1280">
@@ -167,7 +167,7 @@
 <header class="xhero nh" id="top">
   <div class="nh-top">
     <div class="xpop"><span class="k">Product case · 7,581 NoiseFit Play Store reviews · 2021-2025</span>
-      <h1>The app got better. <span>The reviews got angrier.</span></h1>
+      <h1>Sync got better. <span>The reviews got angrier.</span></h1>
       <p class="sub">7,581 Play Store reviews, tagged with 11 complaint themes. Press play and watch what people complained about change, half-year by half-year.</p>
       <div class="xcta "><a class="c1" href="#evidence">See the evidence ↓</a><a class="c2" href="https://github.com/piku020505/noisefit-review-roadmap/blob/main/memo.md">Read the memo</a><a class="c3" href="https://github.com/piku020505/noisefit-review-roadmap">Code &amp; data</a></div></div>
   </div>
@@ -189,17 +189,17 @@
   </section>
   <svg class="ribbon" viewBox="0 0 1400 170" aria-hidden="true">
     <path id="rb" d="M-40 110 C 180 10, 360 160, 600 80 S 1000 10, 1180 100 S 1380 150, 1460 60" fill="none" stroke="#b9a8ff" stroke-width="54" stroke-linecap="round"/>
-    <text><textPath href="#rb" startOffset="0%" dominant-baseline="middle" id="rbt">pairing got better ✦ sync got better ✦ the paywall got worse ✦ pairing got better ✦ sync got better ✦ the paywall got worse ✦ pairing got better ✦ sync got better ✦</textPath></text>
+    <text><textPath href="#rb" startOffset="0%" dominant-baseline="middle" id="rbt">pairing stayed put ✦ sync got better ✦ the paywall got worse ✦ pairing stayed put ✦ sync got better ✦ the paywall got worse ✦ pairing stayed put ✦ sync got better ✦</textPath></text>
   </svg>
   <div class="pills xpop"><span class="t-lil">Reviews</span><span style="background:#3b1013;color:#f2ede4">→ Themes</span><span class="t-lime">→ Roadmap</span><span class="t-cr" style="border:2px solid #3b1013">→ PRD</span></div>
   <div class="bento">
     <div class="t-lime xpop"><h3>What's the deal with the Gold paywall?</h3><p>Reviews mentioning Gold or subscriptions went from 2 in the first half of 2024 to 155 in the second.</p></div>
-    <div class="t-lil xpop" style="animation-delay:.08s"><b>17% → 57%</b><p>of 1-2 star reviews mention watch faces or the paywall (2021-22 against Jul 2024 to Dec 2025).</p></div>
-    <div class="t-cr xpop" style="animation-delay:.16s"><h3>Reliability got fixed</h3>
-      <div><div class="lab"><span>Pairing 2021-22</span><span>47%</span></div><div class="mini old"><i data-w="47"></i></div>
-      <div class="lab"><span>Pairing now</span><span>27%</span></div><div class="mini"><i data-w="27"></i></div>
-      <div class="lab"><span>Sync 2021-22</span><span>29%</span></div><div class="mini old"><i data-w="29"></i></div>
-      <div class="lab"><span>Sync now</span><span>10%</span></div><div class="mini"><i data-w="10"></i></div></div></div>
+    <div class="t-lil xpop" style="animation-delay:.08s"><b>0.4% → 41%</b><p>of 1-2 star reviews mention Gold, a subscription or paying to unlock something (2021-22 against Jul 2024 to Dec 2025).</p></div>
+    <div class="t-cr xpop" style="animation-delay:.16s"><h3>Sync improved. Pairing didn't.</h3><p>Reviews that don't mention watch faces or the paywall</p>
+      <div><div class="lab"><span>Pairing 2021-22</span><span>48%</span></div><div class="mini old"><i data-w="48"></i></div>
+      <div class="lab"><span>Pairing now</span><span>50%</span></div><div class="mini"><i data-w="50"></i></div>
+      <div class="lab"><span>Sync 2021-22</span><span>30%</span></div><div class="mini old"><i data-w="30"></i></div>
+      <div class="lab"><span>Sync now</span><span>16%</span></div><div class="mini"><i data-w="16"></i></div></div></div>
     <div class="t-mar xpop" style="animation-delay:.24s"><b id="n-426">426</b><p>one-star reviews since July 2024 that the top roadmap bet would address.</p></div>
     <div class="t-cr xpop" style="animation-delay:.32s"><b style="color:#6a4ce2">78%</b><p>of the 400 paywall reviews are about watch faces or setting your own photo. 18% say they already paid for the watch.</p></div>
     <div class="t-lime xpop" style="animation-delay:.4s"><h3>The fix: free basic watch faces.</h3><p>Keep Gold for premium faces and extras. The PRD and test design are in the memo.</p></div>
@@ -254,7 +254,7 @@ const T = Object.fromEntries(D.themes.map(t => [t.theme, t]));
 const pw = T["Watch faces & paywall"];
 
 document.getElementById("finding").textContent =
-  `Pairing and sync complaints fell sharply after 2022. The new problem is the Gold paywall: since July 2024, ${r0(pw.share_of_negative_since_jul_2024_pct)}% of 1-2 star reviews mention watch faces or the paywall, up from ${r0(pw.share_of_negative_2021_22_pct)}% in 2021-2022. That's ${r0(pw.one_star_reviews_since_jul_2024)} one-star reviews, more than any other theme.`;
+  `The new problem is the Gold paywall: since July 2024, ${Math.floor(D.summary.paywall_share_of_negative_since_jul_2024_pct)}% of 1-2 star reviews mention it, up from ${D.summary.paywall_share_of_negative_2021_22_pct}% in 2021-2022. Together with watch faces it covers ${r0(pw.one_star_reviews_since_jul_2024)} one-star reviews, more than any other theme. Pairing looks better in the chart only because those reviews crowd it out. Without them it is flat, at 48% then 50%.`;
 
 (function () {
   const chips = document.getElementById("chips"), svg = document.getElementById("line"), card = document.getElementById("lineCard"), tip = document.getElementById("tip");
@@ -303,11 +303,11 @@ document.getElementById("finding").textContent =
   const box = document.getElementById("board");
   items.forEach(([title, theme, effort], i) => { const t = T[theme], d = document.createElement("div"); d.className = "ticket" + (i === 0 ? " top" : "");
     const ch = t.change_pts >= 0 ? `+${t.change_pts.toFixed(0)}` : t.change_pts.toFixed(0);
-    [["rank", `#${i + 1}`], ["b", title], ["n", r0(t.one_star_reviews_since_jul_2024)], ["meta", `one-star reviews since Jul 2024 · ${ch} pts vs 2021-22`], ["meta", `Effort: ${effort}`]]
+    [["rank", `#${i + 1}`], ["b", title], ["n", r0(t.one_star_reviews_since_jul_2024)], ["meta", `one-star reviews since Jul 2024 · ${theme === "Pairing & connection" ? "flat once paywall reviews are set aside" : ch + " pts vs 2021-22"}`], ["meta", `Effort: ${effort}`]]
       .forEach(([c, s]) => { const e = document.createElement(c === "b" ? "b" : "div"); if (c !== "b") e.className = c; e.textContent = s; d.appendChild(e); });
     box.appendChild(d); });
   document.getElementById("prdProblem").textContent = `Since Gold launched, watch-face and paywall complaints went from ${r0(pw.share_of_negative_2021_22_pct)}% to ${r0(pw.share_of_negative_since_jul_2024_pct)}% of 1-2 star reviews. Most of them are about setting your own photo as the watch face, which buyers see as part of the watch they already paid for.`;
-  document.getElementById("prdPrimary").textContent = `Primary: the share of new 1-2 star reviews that mention the paywall (${r0(pw.share_of_negative_since_jul_2024_pct)}% since July 2024)`;
+  document.getElementById("prdPrimary").textContent = `Primary: the share of new 1-2 star reviews that mention watch faces or the paywall (${r0(pw.share_of_negative_since_jul_2024_pct)}% since July 2024)`;
   document.getElementById("replies").textContent = `Side note on support: the team replies to ${S.reply_rate_pct}% of reviews, but 5 templates cover ${r0(S.top5_reply_texts_cover)} of the ${r0(S.replied_reviews)} replies. Replying isn't the gap. Fixing the issue is.`;
   const c = document.getElementById("check"); c.innerHTML = "<tr><th>Hand check</th><th style='text-align:right'>Tags correct</th></tr>";
   D.check.forEach(k => { const tr = document.createElement("tr"); const a = document.createElement("td"); a.textContent = k.sample; const b = document.createElement("td"); b.className = "n"; b.textContent = `${k.tags_correct} of ${k.tags_assigned} (${Math.round(k.precision_pct)}%)`; tr.append(a, b); c.appendChild(tr); });

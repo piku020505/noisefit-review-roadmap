@@ -4,7 +4,7 @@
 
 A product case built on 7,581 public Google Play reviews of NoiseFit, the companion app for Noise smartwatches (2021-2025), benchmarked against Samsung Health, Google Fit and Fitbit. It asks what's dragging the reviews down and what the next roadmap should fix first.
 
-**Short answer:** Reliability is no longer the main problem. Pairing complaints fell from 47% to 27% of 1-2 star reviews, and sync complaints from 29% to 10%. The new problem is the Gold paywall. Since July 2024, 57% of 1-2 star reviews mention watch faces or the paywall, up from 17%. 78% of those paywall reviews are about watch faces or setting your own photo. The top roadmap bet is to make basic watch-face customisation free again and keep Gold for premium extras. The memo includes the PRD and a test design.
+**Short answer:** The new problem is the Gold paywall. In 2021-22 only 0.4% of 1-2 star reviews mentioned it; since July 2024 it's 41%. Older bugs didn't all go away. Sync complaints did fall, but pairing is about where it was: 48% before and 50% now among reviews that don't mention watch faces or the paywall. 78% of the paywall reviews are about watch faces or setting your own photo. The top roadmap bet is to make basic watch-face customisation free again and keep Gold for premium extras. The memo includes the PRD and a test design.
 
 [![Play](https://img.shields.io/badge/%E2%96%B6%20PLAY-Swipe_the_Complaints-ff4f7b?style=for-the-badge)](https://piku020505.github.io/noisefit-review-roadmap/) [![Memo](https://img.shields.io/badge/Read_the_memo_and_PRD-1d1530?style=for-the-badge)](memo.md) [![All cases](https://img.shields.io/badge/All_case_files-ffb300?style=for-the-badge)](https://case-files-pravin.vercel.app/)
 
@@ -21,7 +21,7 @@ A product case built on 7,581 public Google Play reviews of NoiseFit, the compan
 | # | Bet | 1-star reviews since Jul 2024 | Trend vs 2021-22 |
 |---|---|---|---|
 | 1 | Make basic watch-face customisation free again | 426 | +41 pts |
-| 2 | Pairing reliability: diagnostics and a guided re-pair flow | 209 | −20 pts, still above peers |
+| 2 | Pairing reliability: diagnostics and a guided re-pair flow | 209 | flat once paywall reviews are set aside, above peers |
 | 3 | Support routing: in-app tickets with a visible status | 101 | flat |
 | 4 | Watch hardware faults (for the hardware team) | 66 | +4 pts |
 
@@ -50,6 +50,10 @@ python src/analysis.py data/all_reviews.csv
 python src/charts.py
 python src/build_page.py
 ```
+
+## A correction
+
+An earlier version of this case said pairing complaints had improved, because their share of 1-2 star reviews fell from 47% to 27%. That drop came from paywall reviews flooding in and shrinking every other share. `outputs/theme_share_without_paywall.csv` repeats the comparison without them, and pairing doesn't move. The top bet stays the same, and pairing at #2 now matters more.
 
 ## Limits
 
