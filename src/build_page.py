@@ -16,6 +16,7 @@ def main():
         "halves": pd.read_csv(OUT / "rating_by_half.csv").round(3).to_dict("records"),
         "shareByHalf": {t: [round(v, 1) for v in sh.loc[t].tolist()] for t in sh.index},
         "themes": pd.read_csv(OUT / "theme_summary.csv").round(2).to_dict("records"),
+        "rest": pd.read_csv(OUT / "theme_share_without_paywall.csv").round(1).to_dict("records"),
         "bench": pd.read_csv(OUT / "benchmark_negative_theme_share.csv", index_col=0).round(1).to_dict("index"),
         "paywall": pd.read_csv(OUT / "paywall_what_people_mention.csv").round(1).to_dict("records"),
         "check": pd.read_csv(OUT / "theme_check.csv").to_dict("records"),

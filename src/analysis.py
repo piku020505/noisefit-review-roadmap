@@ -77,6 +77,14 @@ def main(path):
     summary_t = pd.DataFrame(rows).sort_values("one_star_reviews_since_jul_2024", ascending=False)
     summary_t.to_csv(OUT / "theme_summary.csv", index=False, float_format="%.2f")
 
+    # Shares move when a new topic floods in, so repeat them on reviews that mention neither watch faces nor the paywall.
+    other = ~(neg["Watch faces & paywall"] | neg["mentions_paywall"])
+    e_o, r_o = early[other.loc[early.index]], recent[other.loc[recent.index]]
+    rest = pd.DataFrame([{"theme": t, "share_2021_22_pct": 100 * e_o[t].mean(), "share_since_jul_2024_pct": 100 * r_o[t].mean(),
+                          "reviews_2021_22": len(e_o), "reviews_since_jul_2024": len(r_o)}
+                         for t in themes if t != "Watch faces & paywall"])
+    rest.to_csv(OUT / "theme_share_without_paywall.csv", index=False, float_format="%.2f")
+
     bench = (d[d["negative"]].groupby("app")[themes].mean() * 100).T
     bench.to_csv(OUT / "benchmark_negative_theme_share.csv", float_format="%.2f")
     totals = d.groupby("app").agg(reviews=("score", "size"), avg_rating=("score", "mean"),
@@ -98,6 +106,8 @@ def main(path):
         "first_half_with_20plus_paywall_mentions": first,
         "paywall_reviews_since_jul_2024": int(len(pay)),
         "paywall_reviews_avg_rating": round(pay["score"].mean(), 2),
+        "paywall_share_of_negative_2021_22_pct": round(100 * early["mentions_paywall"].mean(), 1),
+        "paywall_share_of_negative_since_jul_2024_pct": round(100 * recent["mentions_paywall"].mean(), 1),
         "reviews_since_jul_2024": int((nf["at"] >= RECENT).sum()),
         "negative_since_jul_2024": int(len(recent)),
         "reply_rate_pct": round(100 * len(replied) / len(nf), 1),
@@ -110,6 +120,7 @@ def main(path):
     print(json.dumps(summary, indent=2))
     print(by_half.round(2).to_string(index=False))
     print(summary_t.round(1).to_string(index=False))
+    print(rest.round(1).to_string(index=False))
     print(bench.round(1).to_string())
     print(totals.round(2).to_string())
     print(feats.round(1).to_string(index=False))

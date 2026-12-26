@@ -6,7 +6,7 @@
 <title>Swipe the Complaints · NoiseFit reviews to a roadmap</title>
 <meta name="description" content="Sort real NoiseFit Play Store reviews into complaint piles, build a 3-item roadmap, and see how it compares with 7,581 reviews of data.">
 <meta property="og:title" content="Swipe the Complaints · NoiseFit reviews to a roadmap">
-<meta property="og:description" content="Paywall complaints went from 17% to 57% of 1-2 star reviews. Sort real reviews, then build the roadmap.">
+<meta property="og:description" content="Paywall complaints went from under 1% to 41% of 1-2 star reviews. Sort real reviews, then build the roadmap.">
 <meta property="og:image" content="https://piku020505.github.io/noisefit-review-roadmap/cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -202,14 +202,14 @@
 </section>
 
 <section class="story" id="story">
-  <h2>The app got better.<br>The reviews got angrier.</h2>
+  <h2>Sync got better.<br>The reviews got angrier.</h2>
   <div class="bento">
     <div class="tile t-a rv"><h3>Gold paywall mentions per half-year</h3><p>Reviews that mention Gold, subscriptions or membership. Almost none until 2024, then it took over.</p><div class="cols" id="cols"></div></div>
     <div class="tile t-b rv"><h3>Share of 1-2★ reviews about the paywall</h3><div class="big" id="b-pw"></div><p id="b-pw-t"></p></div>
     <div class="tile t-c rv"><h3>What people want unlocked</h3><p id="pw-n"></p><div class="hb" id="pw"></div></div>
-    <div class="tile t-d rv"><h3>Meanwhile, engineering fixed things</h3><p>Share of 1-2★ reviews, 2021-22 against Jul 2024 to Dec 2025.</p><div class="hb" id="fixed"></div></div>
+    <div class="tile t-d rv"><h3>Sync improved. Pairing didn't.</h3><p>Share of the 1-2★ reviews that don't mention watch faces or the paywall, 2021-22 against Jul 2024 to Dec 2025.</p><div class="hb" id="fixed"></div></div>
     <div class="tile t-e rv"><h3>The roadmap I'd ship</h3><p>Ranked by 1★ reviews since July 2024. Effort is my own estimate as a PM, not a measured number.</p><div class="rm" id="rm"></div></div>
-    <div class="tile t-c rv"><h3>Against other health apps</h3><p>Share of each app's 1-2★ reviews that mention the paywall (all years).</p><div class="hb" id="peers"></div></div>
+    <div class="tile t-c rv"><h3>Against other health apps</h3><p>Share of each app's 1-2★ reviews that mention watch faces or the paywall (all years).</p><div class="hb" id="peers"></div></div>
     <div class="tile t-c rv"><h3>How the tags were checked</h3><p id="chk"></p></div>
   </div>
 </section>
@@ -264,7 +264,7 @@ const D = /*DATA*/null;
   const pwT = TH.find((t) => t.theme === "Watch faces & paywall");
   function endRound1() { const n = cards.filter((c) => c.pile === "paywall").length;
     const r = $("reveal"); r.textContent = ""; r.appendChild(document.createTextNode("You matched " + matched + " of " + N + ". The deck mirrors the real mix: since July 2024, ")); el("b", null, Math.round(pwT.share_of_negative_since_jul_2024_pct) + "% of 1-2★ reviews", r);
-    r.appendChild(document.createTextNode(" mention the paywall, up from " + Math.round(pwT.share_of_negative_2021_22_pct) + "% in 2021-22. That's why " + n + " of these " + N + " cards were about Gold.")); r.classList.add("on");
+    r.appendChild(document.createTextNode(" mention watch faces or the paywall, up from " + Math.round(pwT.share_of_negative_2021_22_pct) + "% in 2021-22. That's why " + n + " of these " + N + " cards sit in that pile.")); r.classList.add("on");
     setTimeout(() => { $("v1").classList.remove("on"); $("v2").classList.add("on"); $("ct").textContent = "Roadmap"; }, reduce ? 0 : 900); }
 
   // round 2
@@ -291,12 +291,12 @@ const D = /*DATA*/null;
   // story
   const H = D.halves, mx = Math.max(...H.map((h) => h.paywall_mentions));
   H.forEach((h) => { const c = el("div", null, null, $("cols")); el("b", null, h.paywall_mentions, c); const bar = el("i", h.paywall_mentions > 50 ? "hot" : "", null, c); bar.style.height = Math.max(2, h.paywall_mentions / mx * 130) + "px"; c.appendChild(document.createTextNode(h.half.replace("20", "'"))); });
-  $("b-pw").textContent = Math.round(pwT.share_of_negative_2021_22_pct) + "% → " + Math.round(pwT.share_of_negative_since_jul_2024_pct) + "%";
-  $("b-pw-t").textContent = "From 2021-22 to July 2024 - Dec 2025. Paywall reviews average " + D.summary.paywall_reviews_avg_rating + "★.";
+  $("b-pw").textContent = D.summary.paywall_share_of_negative_2021_22_pct + "% → " + Math.floor(D.summary.paywall_share_of_negative_since_jul_2024_pct) + "%";
+  $("b-pw-t").textContent = "Reviews that mention Gold, a subscription or paying to unlock something, 2021-22 to July 2024 - Dec 2025. Paywall reviews average " + D.summary.paywall_reviews_avg_rating + "★.";
   function hbars(id, rows, max) { rows.forEach(([label, v, txt]) => { const d = el("div", null, null, $(id)); el("b", null, label, d).style.fontWeight = 600; el("span", null, txt, d); const s = el("s", null, null, d); const u = el("u", null, null, s); u.dataset.w = Math.min(100, v / max * 100); }); }
   $("pw-n").textContent = "Out of " + D.summary.paywall_reviews_since_jul_2024 + " paywall reviews since July 2024 (one review can mention several).";
   hbars("pw", D.paywall.slice(0, 4).map((p) => [p.what_people_mention, p.share_pct, p.share_pct + "%"]), 100);
-  hbars("fixed", ["Pairing & connection", "Data not syncing"].map((t) => { const x = D.themes.find((y) => y.theme === t); return [t + ": " + Math.round(x.share_of_negative_2021_22_pct) + "% → " + Math.round(x.share_of_negative_since_jul_2024_pct) + "%", x.share_of_negative_since_jul_2024_pct, Math.round(x.change_pts) + " pts"]; }), 60);
+  hbars("fixed", ["Pairing & connection", "Data not syncing"].map((t) => { const x = D.rest.find((y) => y.theme === t), c = Math.round(x.share_since_jul_2024_pct) - Math.round(x.share_2021_22_pct); return [t + ": " + Math.round(x.share_2021_22_pct) + "% → " + Math.round(x.share_since_jul_2024_pct) + "%", x.share_since_jul_2024_pct, (c > 0 ? "+" : "") + c + " pts"]; }), 60);
   const pb = D.bench["Watch faces & paywall"]; hbars("peers", Object.keys(pb).sort((a, b) => pb[b] - pb[a]).map((k) => [k, pb[k], pb[k] + "%"]), 30);
   [["Make basic watch-face customisation free again; keep Gold for premium faces", TH[0], "Small"], ["Keep investing in pairing: in-app diagnostics and a guided re-pair", TH[1], "Large"], ["Fix support routing: in-app tickets with a visible status", TH[2], "Medium"]].forEach(([t, th, eff]) => {
     const d = el("div", null, null, $("rm")); el("b", null, t, d).style.fontWeight = 600; el("span", null, th.one_star_reviews_since_jul_2024 + " 1★ · effort " + eff, d); });

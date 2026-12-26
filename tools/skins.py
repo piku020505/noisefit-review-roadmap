@@ -475,7 +475,7 @@ css="""
 hero=lambda name: f"""<header class="xhero nh" id="top">
   <div class="nh-top">
     <div class="xpop"><span class="k">Product case · 7,581 NoiseFit Play Store reviews · 2021-2025</span>
-      <h1>The app got better. <span>The reviews got angrier.</span></h1>
+      <h1>Sync got better. <span>The reviews got angrier.</span></h1>
       <p class="sub">NoiseFit is the companion app for Noise smartwatches. I tagged every review with 11 complaint themes, compared periods, benchmarked against Samsung Health, Google Fit and Fitbit, and turned it into a ranked roadmap and a PRD.</p>
       {ctas(name)}</div>
     <div class="xpop" style="animation-delay:.15s"><svg class="mascot" viewBox="0 0 300 320" role="img" aria-label="A cheerful smartwatch mascot hugging a padlock, standing for the Gold paywall.">
@@ -491,17 +491,17 @@ hero=lambda name: f"""<header class="xhero nh" id="top">
   </div>
   <svg class="ribbon" viewBox="0 0 1400 170" aria-hidden="true">
     <path id="rb" d="M-40 110 C 180 10, 360 160, 600 80 S 1000 10, 1180 100 S 1380 150, 1460 60" fill="none" stroke="#b9a8ff" stroke-width="54" stroke-linecap="round"/>
-    <text><textPath href="#rb" startOffset="0%" dominant-baseline="middle" id="rbt">pairing got better ✦ sync got better ✦ the paywall got worse ✦ pairing got better ✦ sync got better ✦ the paywall got worse ✦ pairing got better ✦ sync got better ✦</textPath></text>
+    <text><textPath href="#rb" startOffset="0%" dominant-baseline="middle" id="rbt">pairing stayed put ✦ sync got better ✦ the paywall got worse ✦ pairing stayed put ✦ sync got better ✦ the paywall got worse ✦ pairing stayed put ✦ sync got better ✦</textPath></text>
   </svg>
   <div class="pills xpop"><span class="t-lil">Reviews</span><span style="background:#3b1013;color:#f2ede4">→ Themes</span><span class="t-lime">→ Roadmap</span><span class="t-cr" style="border:2px solid #3b1013">→ PRD</span></div>
   <div class="bento">
     <div class="t-lime xpop"><h3>What's the deal with the Gold paywall?</h3><p>Reviews mentioning Gold or subscriptions went from 2 in the first half of 2024 to 155 in the second.</p></div>
-    <div class="t-lil xpop" style="animation-delay:.08s"><b>17% → 57%</b><p>of 1-2 star reviews mention watch faces or the paywall (2021-22 against Jul 2024 to Dec 2025).</p></div>
-    <div class="t-cr xpop" style="animation-delay:.16s"><h3>Reliability got fixed</h3>
-      <div><div class="lab"><span>Pairing 2021-22</span><span>47%</span></div><div class="mini old"><i data-w="47"></i></div>
-      <div class="lab"><span>Pairing now</span><span>27%</span></div><div class="mini"><i data-w="27"></i></div>
-      <div class="lab"><span>Sync 2021-22</span><span>29%</span></div><div class="mini old"><i data-w="29"></i></div>
-      <div class="lab"><span>Sync now</span><span>10%</span></div><div class="mini"><i data-w="10"></i></div></div></div>
+    <div class="t-lil xpop" style="animation-delay:.08s"><b>0.4% → 41%</b><p>of 1-2 star reviews mention Gold, a subscription or paying to unlock something (2021-22 against Jul 2024 to Dec 2025).</p></div>
+    <div class="t-cr xpop" style="animation-delay:.16s"><h3>Sync improved. Pairing didn't.</h3><p>Reviews that don't mention watch faces or the paywall</p>
+      <div><div class="lab"><span>Pairing 2021-22</span><span>48%</span></div><div class="mini old"><i data-w="48"></i></div>
+      <div class="lab"><span>Pairing now</span><span>50%</span></div><div class="mini"><i data-w="50"></i></div>
+      <div class="lab"><span>Sync 2021-22</span><span>30%</span></div><div class="mini old"><i data-w="30"></i></div>
+      <div class="lab"><span>Sync now</span><span>16%</span></div><div class="mini"><i data-w="16"></i></div></div></div>
     <div class="t-mar xpop" style="animation-delay:.24s"><b id="n-426">426</b><p>one-star reviews since July 2024 that the top roadmap bet would address.</p></div>
     <div class="t-cr xpop" style="animation-delay:.32s"><b style="color:#6a4ce2">78%</b><p>of the 400 paywall reviews are about watch faces or setting your own photo. 18% say they already paid for the watch.</p></div>
     <div class="t-lime xpop" style="animation-delay:.4s"><h3>The fix: free basic watch faces.</h3><p>Keep Gold for premium faces and extras. The PRD and test design are in the memo.</p></div>

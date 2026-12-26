@@ -10,7 +10,7 @@ NoiseFit's reviews improved through 2021 and peaked in the first half of 2022, t
 
 ![Rating and paywall mentions](charts/1-rating-and-paywall.png)
 
-Meanwhile, the engineering problems that dominated 2021-2022 got much better:
+The mix of complaints shifted with it:
 
 | Share of 1-2 star reviews that mention... | 2021-2022 | Jul 2024 - Dec 2025 | Change |
 |---|---|---|---|
@@ -23,11 +23,23 @@ Meanwhile, the engineering problems that dominated 2021-2022 got much better:
 
 ![Theme shift](charts/2-theme-shift.png)
 
-**Take-away:** reliability is no longer the main source of 1-star reviews. The decision to put watch-face customisation behind Gold is. Of the 400 reviews since July 2024 that mention the paywall, 78% are about watch faces, a custom photo or the wallpaper, and 18% make the point that they already paid for the watch. These reviews average 1.35 stars.
+The first row covers any mention of watch faces or the paywall. Counting only reviews that mention Gold, a subscription or paying to unlock something, the share went from 0.4% to 41%.
+
+The other rows need care. When one topic floods in, every other share shrinks, even if nothing was fixed. So I repeated the comparison on the reviews that mention neither watch faces nor the paywall (2,684 before, 377 after):
+
+| Share of the remaining 1-2 star reviews | 2021-2022 | Jul 2024 - Dec 2025 |
+|---|---|---|
+| Pairing & connection | 48% | 50% |
+| Data not syncing | 30% | 16% |
+| Notifications | 17% | 7% |
+| Slow, crashes, blank screens | 13% | 7% |
+| Customer support | 15% | 21% |
+
+**Take-away:** sync, notifications and crashes did improve. Pairing didn't. The biggest new source of 1-star reviews is the decision to put watch-face customisation behind Gold. Of the 400 reviews since July 2024 that mention the paywall, 78% are about watch faces, a custom photo or the wallpaper, and 18% make the point that they already paid for the watch. These reviews average 1.35 stars.
 
 ## Benchmark against the big health apps
 
-Over 2021-2025, NoiseFit draws far more pairing complaints than Samsung Health, Google Fit or Fitbit (43% of its 1-2 star reviews, against 7 to 23%). It also draws more paywall complaints (24%, against 1 to 14%) and more support complaints (14%, against 2 to 7%). On sync it sits in the middle (24%, against 14 to 50%).
+Over 2021-2025, NoiseFit draws far more pairing complaints than Samsung Health, Google Fit or Fitbit (43% of its 1-2 star reviews, against 7 to 23%). It also draws more watch-face and paywall complaints (24%, against 1 to 14%) and more support complaints (14%, against 2 to 7%). On sync it sits in the middle (24%, against 14 to 50%).
 
 ![Benchmark](charts/3-benchmark.png)
 
@@ -38,8 +50,8 @@ Reach and severity come from the data. The effort column is my own estimate as a
 | # | Bet | 1-star reviews since Jul 2024 | Trend | Effort (my estimate) |
 |---|---|---|---|---|
 | 1 | **Make basic watch-face customisation free again** (your own photo plus the standard library). Keep Gold for premium faces and extras | 426 | +41 pts | Small: a pricing and entitlement change |
-| 2 | **Keep investing in pairing reliability**: in-app pairing diagnostics and a guided re-pair flow | 209 | −20 pts, still above peers | Large |
-| 3 | **Fix support routing**: in-app tickets with a visible status in place of "please WhatsApp us" | 101 | flat, 2 to 9× the peers | Medium |
+| 2 | **Keep investing in pairing reliability**: in-app pairing diagnostics and a guided re-pair flow | 209 | flat once paywall reviews are set aside, above peers | Large |
+| 3 | **Fix support routing**: in-app tickets with a visible status in place of "please WhatsApp us" | 101 | 15% to 21% once paywall reviews are set aside, 2 to 9× the peers | Medium |
 | 4 | Watch: hardware fault complaints are creeping up (4.5% → 8.4%) | 66 | +4 pts | For the hardware team |
 
 On #3: the team replies to 81% of reviews, but 5 reply templates cover 875 of the 6,133 replies. Replying isn't the gap. Fixing the issue is.
@@ -58,7 +70,7 @@ On #3: the team replies to 81% of reviews, but 5 reply templates cover 875 of th
 - A clear "what's free / what's Gold" screen before any paywall appears. No paywall on the first-run setup path.
 
 **How we'll know (metrics)**
-- Primary: the share of new 1-2 star reviews that mention the paywall (57% since July 2024).
+- Primary: the share of new 1-2 star reviews that mention watch faces or the paywall (57% since July 2024).
 - Secondary: the average rating of new reviews, and the in-app rating prompt score.
 - Guardrails: Gold conversion and Gold revenue per active user. These aren't in public data, so the finance baseline is set before launch.
 
