@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoiseFit reviews: what the Gold paywall did, and what to fix first</title>
+<meta name="description" content="Paywall complaints went from under 1% to 41% of NoiseFit's 1 and 2 star reviews. A product case built on 7,581 Google Play reviews.">
+<meta property="og:title" content="GOLD: what a paywall did to NoiseFit's reviews">
+<meta property="og:description" content="Paywall complaints went from under 1% to 41% of 1 and 2 star reviews. Read them, then see what I would fix first.">
+<meta property="og:image" content="https://piku020505.github.io/noisefit-review-roadmap/cover-2027.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b294d8">
+<link rel="preload" href="fonts/RussoOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Russo;src:url(fonts/RussoOne-Regular.woff2);font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Medium.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-SemiBold.woff2);font-weight:600;font-display:swap}
+:root{--lilac:#b294d8;--ink:#2a1050;--black:#17141c;--steel:#e4e2e8;--red:#ff3b2b;--pad:clamp(20px,5.8vw,84px);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--lilac);color:var(--ink);font:500 17px/1.55 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+h2{font:400 clamp(34px,5.2vw,74px)/1.04 Russo,sans-serif;margin:0 0 .4em;max-width:17ch;text-wrap:balance}
+h3{font:400 24px/1.2 Russo;margin:0 0 .5em}
+p{margin:0 0 1em;max-width:58ch}
+section{padding:clamp(60px,8vw,120px) var(--pad);overflow:hidden}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:6px}
+.top{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;gap:16px;padding:26px var(--pad);font-weight:600;white-space:nowrap}
+.top nav{display:flex;gap:22px}
+.hero{position:relative;height:100svh;min-height:540px;max-height:64vw;padding:0}
+.hero h1{position:absolute;inset:0;margin:0;color:#fff;font:400 26vw/1 Russo}
+.hero h1 span{position:absolute;top:46%;transform:translateY(-54%)}
+.hero .g{left:var(--pad)}.hero .ld{right:calc(var(--pad) - 3vw)}
+.hero h1 img{position:absolute;left:41.5%;top:50%;height:min(100%,60vw);width:auto;transform:translate(-50%,-49%)}
+.hero p{position:absolute;left:67vw;right:var(--pad);bottom:36px;margin:0;font-size:clamp(18px,1.75vw,26px);line-height:1.35;font-weight:600;max-width:17em}
+/* coins */
+.coins{background:var(--black);color:#fff}
+.scroll{overflow-x:auto}
+.cols{display:grid;grid-template-columns:repeat(10,minmax(76px,1fr));gap:clamp(6px,1.6vw,26px);align-items:end;margin-top:50px;min-width:860px;height:500px}
+.cols>div{display:flex;flex-direction:column;align-items:center;text-align:center}
+.st{display:flex;flex-direction:column-reverse;align-items:center;width:100%}
+.st img{width:min(100%,104px);height:auto;margin-top:-23.5%;animation:clink .3s backwards cubic-bezier(.4,0,.9,.6);position:relative}
+.st img:last-child{margin-top:0}
+.st img:nth-child(3n){left:2px}.st img:nth-child(4n+1){left:-2px}
+@keyframes clink{from{transform:translateY(-140px);opacity:0}}
+.cols b{font:400 26px/1 Russo;margin-bottom:12px}.cols small{font-size:14px;margin-top:14px;line-height:1.3}
+.cols .r{color:#c9c3d6}
+/* reviews */
+.rev{background:var(--steel)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 34px}
+.chips button,.nx{all:unset;cursor:pointer;padding:9px 20px;border:3px solid var(--ink);border-radius:14px;font-weight:600}
+.chips button[aria-pressed=true],.nx{background:var(--ink);color:#fff}
+.chips button:focus-visible,.nx:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.say{min-height:clamp(210px,19vw,290px)}
+.say blockquote{margin:0;font-size:clamp(23px,3.1vw,45px);line-height:1.28;font-weight:600;max-width:27em;letter-spacing:-.012em;text-wrap:pretty}
+.say blockquote.long{font-size:clamp(20px,2.4vw,34px)}
+.say p{margin:20px 0 0}.say p b{color:#c21d0f;letter-spacing:.1em}
+/* before after */
+.fair{background:var(--lilac)}
+.sw{display:inline-flex;align-items:center;gap:14px;cursor:pointer;font-weight:600;font-size:19px;margin:12px 0 40px}
+.sw input{appearance:none;flex:none;width:66px;height:38px;border-radius:99px;background:#fff8;margin:0;position:relative;cursor:pointer;transition:background .2s}
+.sw input::after{content:"";position:absolute;inset:4px auto 4px 4px;width:30px;border-radius:50%;background:var(--ink);transition:transform .25s}
+.sw input:checked{background:#fff}.sw input:checked::after{transform:translateX(28px)}
+.ba{display:grid;grid-template-columns:minmax(150px,14em) 1fr;gap:20px 24px;align-items:center;font-weight:600}
+.ba div{display:grid;gap:4px}
+.ba i{display:flex;align-items:center;gap:10px;font-style:normal;font-size:15px}
+.ba i::before{content:"";height:20px;border-radius:4px;background:#fff;width:calc(var(--w)*(100% - 4em));transition:width .5s}
+.ba i.now::before{background:var(--ink)}
+.leg{display:flex;gap:26px;margin-top:28px;font-size:15px}.leg span::before{content:"";display:inline-block;width:18px;height:18px;border-radius:4px;background:#fff;margin-right:9px;vertical-align:-3px}.leg span+span::before{background:var(--ink)}
+/* roadmap */
+.road{background:#fff}
+.road ol{list-style:none;margin:40px 0 0;padding:0}
+.road li{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:6px 30px;align-items:baseline;padding:24px 0;border-top:3px solid var(--ink)}
+.road li b{font:400 clamp(44px,6.4vw,96px)/1 Russo;grid-column:3;text-align:right}
+.road li h3{font-size:clamp(23px,2.7vw,38px);margin:0 0 .25em}.road li p{margin:0;font-size:16px}
+.road li>span{font:400 clamp(23px,2.7vw,38px)/1.2 Russo;color:#8d6bbd}
+/* free/gold */
+.free{background:var(--ink);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:36px}
+.two>div{border-radius:26px;padding:clamp(24px,3vw,44px)}
+.two .f{background:#fff;color:var(--ink)}.two .p{background:linear-gradient(160deg,#cfccd3,#97939f 55%,#c4c0c9);color:#17141c}
+.two h3{font-size:clamp(30px,3.6vw,52px)}.two ul{margin:0;padding-left:1.1em}.two li{margin-bottom:.5em}
+.end{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,7vw,110px)}
+.end h2{color:#fff}.end ul{margin:0 0 2em;padding-left:1.2em}.end li{margin-bottom:.6em}
+footer{background:var(--black);color:#fff;padding:40px var(--pad);display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+@media(max-width:800px){
+ .top nav{gap:14px}.top{font-size:16px}
+ .hero{max-height:none;height:auto;min-height:0;aspect-ratio:390/760}
+ .hero h1{font-size:44vw}.hero h1 span{transform:none}.hero .g{top:74px;left:16px}.hero .ld{top:auto;bottom:112px;right:16px}
+ .hero h1 img{height:auto;width:112vw;top:47%;left:57%}
+ .hero p{left:var(--pad);right:var(--pad);bottom:24px}
+ .two,.end{grid-template-columns:1fr}
+ .ba{grid-template-columns:1fr;gap:6px}.ba div{margin-bottom:16px}
+ .road li{grid-template-columns:1.6em 1fr}.road li b{grid-column:2;text-align:left}.say{min-height:330px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><span>NoiseFit reviews</span><nav><a href="https://github.com/piku020505/noisefit-review-roadmap/blob/main/memo.md">Memo</a><a href="https://github.com/piku020505/noisefit-review-roadmap">Code</a><a href="https://case-files-pravin.vercel.app/">All cases</a></nav></header>
+<main>
+<section class="hero">
+  <h1 aria-label="Gold"><img src="img/hero-watch.webp" alt="" width="1212" height="1405"><span class="g" aria-hidden="true">G</span><span class="ld" aria-hidden="true">LD</span></h1>
+  <p>Paywall complaints went from under 1% to 41% of 1 and 2 star reviews.</p>
+</section>
+<section class="coins">
+  <h2>Then the app asked for money</h2>
+  <p>Reviews that mention Gold, a subscription or paying to unlock something, in each half-year. One coin is about 5 reviews. Under each stack is the average rating of all the reviews from those months.</p>
+  <div class="scroll" tabindex="0" aria-label="Paywall mentions by half-year"><div class="cols" id="cols"></div></div>
+</section>
+<section class="rev">
+  <h2>What people wrote</h2>
+  <p>Twelve real Google Play reviews, with names left out.</p>
+  <div class="chips" id="chips"></div>
+  <div class="say" aria-live="polite"><blockquote id="q"></blockquote><p id="m"></p></div>
+  <button class="nx" id="nx">Next review</button>
+</section>
+<section class="fair">
+  <h2>Did the old bugs get fixed?</h2>
+  <p>It looks like they did. But when one topic floods in, every other share shrinks. Take out the reviews about watch faces and the paywall to compare fairly.</p>
+  <label class="sw"><input type="checkbox" id="sw" role="switch"><span>Leave out watch face and paywall reviews</span></label>
+  <div class="ba" id="ba"></div>
+  <div class="leg"><span>2021 and 2022</span><span>July 2024 to December 2025</span></div>
+  <p id="note" style="margin-top:26px;font-weight:600;min-height:3.2em" aria-live="polite"></p>
+</section>
+<section class="road">
+  <h2>What I would fix, in order</h2>
+  <p>Ranked by 1 star reviews since July 2024. The number on the right is how many mention each problem.</p>
+  <ol id="road"></ol>
+</section>
+<section class="free">
+  <h2>People already paid for the watch</h2>
+  <p>78% of the paywall reviews are about watch faces, a custom photo or the wallpaper. So the basics go back to free, and Gold keeps the extras.</p>
+  <div class="two"><div class="f"><h3>Free</h3><ul><li>Your own photo as the watch face</li><li>The standard faces for your model</li><li>First setup, with no paywall in the way</li></ul></div>
+  <div class="p"><h3>Gold</h3><ul><li>Premium and designer faces</li><li>Animated faces</li><li>Any new extras</li></ul></div></div>
+</section>
+<section class="end">
+  <div><h2>Test it before giving up the money</h2>
+    <p>Give half of new watch owners the free basics and the other half today's paywall, for 4 to 6 weeks. Compare the in-app rating, how many still use the app after 30 days and how many buy Gold.</p>
+    <p>Ship it if ratings and retention go up and Gold revenue per user stays above a limit agreed before the test.</p></div>
+  <div><h3>What this can't tell you</h3>
+    <ul><li>How many users are affected. Reviews only show who complained.</li><li>What a fix is worth in revenue. The test is there to measure it.</li><li>The exact day Gold launched. I inferred it from when the complaints start.</li><li>The store rating. This sample leans negative for every app in it.</li></ul>
+    <p>I sorted reviews into 11 topics by keyword and checked two samples by hand. 88% and 86% of the tags were right.</p>
+    <p><a href="evidence.html">See all the charts</a></p></div>
+</section>
+</main>
+<footer><span>Pravin Kumar Mahato. Data: 7,581 public Google Play reviews, 2021 to 2025.</span><span>Next case: <a href="https://piku020505.github.io/bangalore-kitchen-gap/">where to open one delivery kitchen</a></span></footer>
+<script>
+const D=/*DATA*/null,$=i=>document.getElementById(i);
+$("cols").innerHTML=D.halves.map((h,j)=>{const[y,p]=h.half.split(" "),n=Math.max(1,Math.round(h.paywall_mentions/5));
+ return `<div><b>${h.paywall_mentions}</b><span class="st">${Array.from({length:n},(_,i)=>`<img src="img/coin.webp" alt="" width="300" height="102" style="z-index:${i};animation-delay:${j*40+i*28}ms">`).join("")}</span><small>${p==="H1"?"Jan to Jun":"Jul to Dec"}<br>${y}<br><span class="r">${h.avg_rating.toFixed(1)} stars</span></small></div>`}).join("");
+document.querySelector(".scroll").scrollLeft=9999;
+// reviews
+const C={paywall:"Paywall",pairing:"Pairing",sync:"Syncing",other:"Everything else"};let pile="paywall",at=0;
+$("chips").innerHTML=Object.entries(C).map(([k,v])=>`<button data-k="${k}">${v}</button>`).join("");
+function say(){const L=D.cards.filter(c=>c.pile===pile),c=L[at%L.length];
+ [...$("chips").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===pile));
+ $("q").textContent="“"+c.text.trim().replace(/\s*,$/,"")+"”";$("q").className=c.text.length>150?"long":"";
+ $("m").innerHTML=`<b aria-label="${c.stars} out of 5 stars">${"★".repeat(c.stars)}${"☆".repeat(5-c.stars)}</b> &nbsp;${c.month}`}
+$("chips").onclick=e=>{const b=e.target.closest("button");if(b){pile=b.dataset.k;at=0;say()}};
+$("nx").onclick=()=>{const L=D.cards.filter(c=>c.pile===pile);if(++at>=L.length){const k=Object.keys(C);pile=k[(k.indexOf(pile)+1)%k.length];at=0}say()};say();
+// fair comparison
+const T=[["Pairing & connection","Pairing and connection"],["Data not syncing","Data not syncing"],["Notifications","Notifications"],["Slow, crashes, blank screens","Slow, crashes, blank screens"],["Customer support","Customer support"]];
+$("ba").innerHTML=T.map(t=>`<span>${t[1]}</span><div><i></i><i class="now"></i></div>`).join("");
+function fair(){const on=$("sw").checked;const v=T.map(([k])=>{if(on){const r=D.rest.find(x=>x.theme===k);return[r.share_2021_22_pct,r.share_since_jul_2024_pct]}
+  const r=D.themes.find(x=>x.theme===k);return[r.share_of_negative_2021_22_pct,r.share_of_negative_since_jul_2024_pct]});
+ $("ba").querySelectorAll("div").forEach((d,i)=>[...d.children].forEach((b,j)=>{b.style.setProperty("--w",v[i][j]/52);b.textContent=Math.round(v[i][j])+"%"}));
+ $("note").textContent=on?"Syncing, notifications and crashes did improve. Pairing never moved, and support got worse.":"Share of 1 and 2 star reviews that mention each problem. Pairing seems to have almost halved."}
+$("sw").onchange=fair;fair();
+// roadmap
+const Q=[["Watch faces & paywall","Make basic watch faces free again","Your own photo and the standard faces. A small pricing change."],["Pairing & connection","Make pairing reliable","Check what went wrong inside the app and guide people through pairing again. NoiseFit gets far more of these complaints than Samsung Health, Google Fit or Fitbit."],
+ ["Customer support","Give support tickets a status","The team answers 81% of reviews, but 5 stock replies cover 875 of those answers. People need the problem fixed."],["Watch hardware faults","Tell the hardware team","Faults in the watch itself are creeping up."]];
+$("road").innerHTML=Q.map(([k,t,n],i)=>`<li><span>${i+1}</span><div><h3>${t}</h3><p>${n}</p></div><b>${D.themes.find(x=>x.theme===k).one_star_reviews_since_jul_2024}</b></li>`).join("");
+</script>
+</body>
+</html>

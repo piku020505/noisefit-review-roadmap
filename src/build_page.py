@@ -1,5 +1,5 @@
-"""Builds the Pages site from outputs/: docs/index.html (the review-swiping game and story)
-and docs/evidence.html (the full chart explorer). Run after analysis.py."""
+"""Builds the Pages site from outputs/: docs/index.html (the case page),
+docs/evidence.html (the full chart explorer) and docs/game.html (the older swiping version). Run after analysis.py."""
 import json
 from pathlib import Path
 
@@ -24,7 +24,8 @@ def main():
     }
     blob = json.dumps(data, separators=(",", ":"))
     (ROOT / "docs").mkdir(exist_ok=True)
-    for src, dst in (("game_template.html", "index.html"), ("page_template.html", "evidence.html")):
+    for src, dst in (("site_template.html", "index.html"), ("game_template.html", "game.html"),
+                     ("page_template.html", "evidence.html")):
         html = (ROOT / "src" / src).read_text().replace("/*DATA*/null", blob)
         (ROOT / "docs" / dst).write_text(html)
         print("wrote docs/" + dst, len(html) // 1024, "KB")

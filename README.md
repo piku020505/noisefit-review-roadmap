@@ -6,11 +6,9 @@ A product case built on 7,581 public Google Play reviews of NoiseFit, the compan
 
 **Short answer:** The new problem is the Gold paywall. In 2021-22 only 0.4% of 1-2 star reviews mentioned it; since July 2024 it's 41%. Older bugs didn't all go away. Sync complaints did fall, but pairing is about where it was: 48% before and 50% now among reviews that don't mention watch faces or the paywall. 78% of the paywall reviews are about watch faces or setting your own photo. The top roadmap bet is to make basic watch-face customisation free again and keep Gold for premium extras. The memo includes the PRD and a test design.
 
-[![Play](https://img.shields.io/badge/%E2%96%B6%20PLAY-Swipe_the_Complaints-ff4f7b?style=for-the-badge)](https://piku020505.github.io/noisefit-review-roadmap/) [![Memo](https://img.shields.io/badge/Read_the_memo_and_PRD-1d1530?style=for-the-badge)](memo.md) [![All cases](https://img.shields.io/badge/All_case_files-ffb300?style=for-the-badge)](https://case-files-pravin.vercel.app/)
+[![Open](https://img.shields.io/badge/OPEN-NoiseFit_reviews-ff4f7b?style=for-the-badge)](https://piku020505.github.io/noisefit-review-roadmap/) [![Memo](https://img.shields.io/badge/Read_the_memo_and_PRD-1d1530?style=for-the-badge)](memo.md) [![All cases](https://img.shields.io/badge/All_case_files-ffb300?style=for-the-badge)](https://case-files-pravin.vercel.app/)
 
-**▶ [Play Swipe the Complaints](https://piku020505.github.io/noisefit-review-roadmap/)**: a phone where you swipe 12 real Play Store reviews into complaint piles, then build a 3-item roadmap. Every number in it comes from the analysis in this repo. The full chart explorer is [here](https://piku020505.github.io/noisefit-review-roadmap/evidence.html).
-
-[![Swipe the Complaints gameplay](docs/preview.gif)](https://piku020505.github.io/noisefit-review-roadmap/)
+**[Open the page](https://piku020505.github.io/noisefit-review-roadmap/)**: see when the paywall complaints start, read 12 of the reviews, and compare the old bugs with the paywall reviews left out. Every number comes from the analysis in this repo. The full set of charts is [here](https://piku020505.github.io/noisefit-review-roadmap/evidence.html).
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white) ![matplotlib](https://img.shields.io/badge/matplotlib-11557c) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222?logo=githubpages&logoColor=white)
 
@@ -41,7 +39,7 @@ A product case built on 7,581 public Google Play reviews of NoiseFit, the compan
 | `src/analysis.py` | Tags themes and builds every table in `outputs/` |
 | `src/themes.py` | The theme dictionary |
 | `src/charts.py` | The three charts above |
-| `src/build_page.py`, `src/game_template.html`, `src/page_template.html` | The interactive page in `docs/` |
+| `src/build_page.py`, `src/site_template.html`, `src/page_template.html` | The interactive page in `docs/` |
 
 ```bash
 pip install -r requirements.txt
@@ -60,11 +58,11 @@ An earlier version of this case said pairing complaints had improved, because th
 - The review sample skews negative for every app (66 to 80% are 1-2 stars), so the numbers here compare periods and apps. They aren't the store rating.
 - Reviews show what people complain about, not how many users are affected or what a fix is worth in revenue. The PRD sets up a test to measure that.
 - The Gold launch date is inferred from when complaints first appear, not taken from release notes.
-- No raw reviews or reviewer names are committed. The repo has aggregates plus the 12 short review quotes used in the game (text only, no names).
+- No raw reviews or reviewer names are committed. The repo has aggregates plus the 12 short review quotes used on the page (text only, no names).
 
 ## Other cases in this series
 
-All four, played as games: **[Case Files](https://case-files-pravin.vercel.app/)**
+All four: **[Case Files](https://case-files-pravin.vercel.app/)**
 
 - [Where to open one delivery kitchen in Bangalore](https://github.com/piku020505/bangalore-kitchen-gap) (Founder's office)
 - [What late deliveries cost a marketplace](https://github.com/piku020505/olist-late-deliveries) (Strategy & ops)
