@@ -1,6 +1,6 @@
 # From app reviews to a roadmap: NoiseFit
 
-[![From app reviews to a roadmap: NoiseFit](docs/cover.png)](https://piku020505.github.io/noisefit-review-roadmap/)
+[![The word GOLD with a coin-operated smartwatch as the O](docs/cover-2027.jpg)](https://piku020505.github.io/noisefit-review-roadmap/)
 
 A product case built on 7,581 public Google Play reviews of NoiseFit, the companion app for Noise smartwatches (2021-2025), benchmarked against Samsung Health, Google Fit and Fitbit. It asks what's dragging the reviews down and what the next roadmap should fix first.
 
